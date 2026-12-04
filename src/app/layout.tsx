@@ -1,22 +1,25 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { AmbientBackground } from "@/components/AmbientBackground";
 import { ToastProvider } from "@/components/ToastProvider";
 import "./globals.css";
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-jetbrains-mono",
 });
 
 export const metadata: Metadata = {
   title: "NEXORA AI — The Autonomous AI Workforce",
   description:
-    "Command, observe, and govern multi-agent DAG workflows with real-time telemetry and Human-in-the-Loop approval gates.",
+    "One Instruction. Multiple Intelligent Agents. One Completed Mission. Autonomous multi-agent orchestration with human-in-the-loop control.",
 };
 
 export default function RootLayout({
@@ -27,10 +30,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`dark ${jakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-cyan-400/20 selection:text-cyan-200">
-        <ToastProvider>{children}</ToastProvider>
+      <body className="min-h-screen bg-[#06080F] text-[#F8FAFC] antialiased selection:bg-indigo-500/25 selection:text-cyan-200">
+        <AmbientBackground />
+        <div className="relative z-10">
+          <ToastProvider>{children}</ToastProvider>
+        </div>
       </body>
     </html>
   );

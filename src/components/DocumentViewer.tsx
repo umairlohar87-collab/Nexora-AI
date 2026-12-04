@@ -1,6 +1,6 @@
 "use client";
 
-import { Calendar, DollarSign, FileText, Printer } from "lucide-react";
+import { Calendar, DollarSign, Download, FileText, Printer } from "lucide-react";
 import type { DeliverableReport } from "@/lib/types";
 import { Badge } from "./ui/Badge";
 import { Button } from "./ui/Button";
@@ -10,18 +10,67 @@ interface DocumentViewerProps {
   report: DeliverableReport;
 }
 
+function buildMarkdown(report: DeliverableReport): string {
+  const budgetRows = report.budget
+    .map(
+      (b) =>
+        `| ${b.category} | ${b.owner} | ${b.cadence} | $${b.allocation.toLocaleString()} | ${b.notes} |`
+    )
+    .join("\n");
+
+  const timelineRows = report.timeline
+    .map(
+      (t) =>
+        `| ${t.phase} | ${t.window} | ${t.milestone} | ${t.leadAgent} | ${t.deliverable} |`
+    )
+    .join("\n");
+
+  return `# ${report.title}
+**Mission:** ${report.missionId} | **Generated:** ${report.generatedAt}
+
+## Executive Summary
+${report.executiveSummary}
+
+## Strategic Recommendations
+${report.strategicRecommendations.map((r) => `- ${r}`).join("\n")}
+
+## Budget Table
+| Category | Owner | Cadence | Allocation | Notes |
+| --- | --- | --- | --- | --- |
+${budgetRows}
+
+## Timeline Roadmap
+| Phase | Window | Milestone | Lead Agent | Deliverable |
+| --- | --- | --- | --- | --- |
+${timelineRows}
+`;
+}
+
 export function DocumentViewer({ report }: DocumentViewerProps) {
   const totalBudget = report.budget.reduce(
     (sum, item) => sum + item.allocation,
     0
   );
 
+  const handleExportMarkdown = () => {
+    const md = buildMarkdown(report);
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${report.id.toLowerCase()}-report.md`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-5">
-      {/* Top Action Bar (hidden during print) */}
+      {/* Top Action Bar */}
       <div
         data-print-hide="true"
-        className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/90 px-5 py-3.5"
+        className="no-print flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/[0.08] bg-[#0D121F] px-5 py-3.5"
       >
         <div className="flex items-center gap-2.5">
           <FileText className="h-4 w-4 text-cyan-400" />
@@ -31,19 +80,29 @@ export function DocumentViewer({ report }: DocumentViewerProps) {
           <Badge tone="emerald">Verified Deliverable</Badge>
         </div>
 
-        <Button
-          onClick={() => window.print()}
-          size="sm"
-        >
-          <Printer className="h-4 w-4" />
-          Print / Save as PDF
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={handleExportMarkdown}
+          >
+            <Download className="h-4 w-4" />
+            Export Markdown
+          </Button>
+          <Button
+            variant="primary"
+            size="sm"
+            onClick={() => window.print()}
+          >
+            <Printer className="h-4 w-4" />
+            Print / Save as PDF
+          </Button>
+        </div>
       </div>
 
       {/* Report Document Body */}
-      <Card className="print-document border-slate-800 bg-slate-900/95 p-6 sm:p-10">
-        {/* Document Header */}
-        <header className="border-b border-slate-800 pb-6">
+      <Card className="print-document p-6 sm:p-10">
+        <header className="border-b border-white/[0.08] pb-6">
           <p className="font-mono text-xs uppercase tracking-widest text-cyan-400">
             NEXORA AI • Executive Deliverable Brief
           </p>
@@ -63,7 +122,7 @@ export function DocumentViewer({ report }: DocumentViewerProps) {
 
         {/* Executive Summary */}
         <section className="mt-7">
-          <h2 className="text-base font-semibold uppercase tracking-wider text-cyan-300">
+          <h2 className="text-base font-semibold uppercase tracking-wider text-indigo-300">
             Executive Summary
           </h2>
           <p className="mt-2.5 text-sm leading-7 text-slate-200">
@@ -73,16 +132,16 @@ export function DocumentViewer({ report }: DocumentViewerProps) {
 
         {/* Strategic Recommendations */}
         <section className="mt-8">
-          <h2 className="text-base font-semibold uppercase tracking-wider text-cyan-300">
+          <h2 className="text-base font-semibold uppercase tracking-wider text-indigo-300">
             Strategic Recommendations
           </h2>
           <ul className="mt-3 space-y-2.5">
             {report.strategicRecommendations.map((rec, index) => (
               <li
                 key={`${index}-${rec.slice(0, 20)}`}
-                className="flex items-start gap-3 rounded-lg border border-slate-800/80 bg-slate-950/60 px-4 py-3 text-sm text-slate-200"
+                className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#06080F]/75 px-4 py-3 text-sm text-slate-200"
               >
-                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-400/15 font-mono text-xs font-semibold text-cyan-300">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 font-mono text-xs font-semibold text-indigo-300">
                   {index + 1}
                 </span>
                 <span className="leading-relaxed">{rec}</span>
@@ -94,7 +153,7 @@ export function DocumentViewer({ report }: DocumentViewerProps) {
         {/* Budget Table */}
         <section className="mt-8">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 text-base font-semibold uppercase tracking-wider text-cyan-300">
+            <h2 className="flex items-center gap-2 text-base font-semibold uppercase tracking-wider text-indigo-300">
               <DollarSign className="h-4 w-4" />
               Budget Table
             </h2>
@@ -103,10 +162,10 @@ export function DocumentViewer({ report }: DocumentViewerProps) {
             </span>
           </div>
 
-          <div className="mt-3 overflow-x-auto rounded-lg border border-slate-800">
+          <div className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08]">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-950 text-xs uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-white/[0.08] bg-indigo-500/12 font-mono text-xs uppercase tracking-wider text-indigo-200">
                   <th className="px-4 py-3 font-semibold">Category</th>
                   <th className="px-4 py-3 font-semibold">Owner</th>
                   <th className="px-4 py-3 font-semibold">Cadence</th>
@@ -116,11 +175,11 @@ export function DocumentViewer({ report }: DocumentViewerProps) {
                   <th className="px-4 py-3 font-semibold">Notes</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-white/[0.08]">
                 {report.budget.map((row) => (
                   <tr
                     key={row.category}
-                    className="hover:bg-slate-800/30 transition-colors"
+                    className="hover:bg-white/[0.03] transition-colors"
                   >
                     <td className="px-4 py-3 font-medium text-slate-100">
                       {row.category}
@@ -146,15 +205,15 @@ export function DocumentViewer({ report }: DocumentViewerProps) {
 
         {/* Timeline Roadmap */}
         <section className="mt-8">
-          <h2 className="flex items-center gap-2 text-base font-semibold uppercase tracking-wider text-cyan-300">
+          <h2 className="flex items-center gap-2 text-base font-semibold uppercase tracking-wider text-indigo-300">
             <Calendar className="h-4 w-4" />
             Timeline Roadmap
           </h2>
 
-          <div className="mt-3 overflow-x-auto rounded-lg border border-slate-800">
+          <div className="mt-3 overflow-x-auto rounded-xl border border-white/[0.08]">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-slate-800 bg-slate-950 text-xs uppercase tracking-wider text-slate-400">
+                <tr className="border-b border-white/[0.08] bg-indigo-500/12 font-mono text-xs uppercase tracking-wider text-indigo-200">
                   <th className="px-4 py-3 font-semibold">Phase</th>
                   <th className="px-4 py-3 font-semibold">Window</th>
                   <th className="px-4 py-3 font-semibold">Milestone</th>
@@ -162,11 +221,11 @@ export function DocumentViewer({ report }: DocumentViewerProps) {
                   <th className="px-4 py-3 font-semibold">Deliverable</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-white/[0.08]">
                 {report.timeline.map((item) => (
                   <tr
                     key={`${item.phase}-${item.milestone}`}
-                    className="hover:bg-slate-800/30 transition-colors"
+                    className="hover:bg-white/[0.03] transition-colors"
                   >
                     <td className="px-4 py-3 font-semibold text-slate-100">
                       {item.phase}

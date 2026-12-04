@@ -1,241 +1,238 @@
 import Link from "next/link";
 import {
-  ArrowRight,
-  Cpu,
-  GitBranch,
+  Activity,
+  BarChart3,
+  FileText,
   Layers,
+  Search,
   ShieldCheck,
-  Terminal,
+  Users,
+  Zap,
 } from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
+import { HeroPromptWidget } from "@/components/HeroPromptWidget";
+import { PublicFooter } from "@/components/PublicFooter";
+import { PublicNavbar } from "@/components/PublicNavbar";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 
-interface PreviewScenario {
-  title: string;
-  badge: string;
-  summary: string;
-  agents: string[];
-  mockMissionId: string;
-  instruction: string;
-}
-
-const PREVIEW_SCENARIOS: PreviewScenario[] = [
+const CAPABILITIES = [
   {
-    title: "SaaS GTM Campaign",
-    badge: "HITL Gate Demo",
-    summary:
-      "Orchestrate ICP research, $25k paid channel modeling, launch copy, and a 6-week GTM rollout calendar.",
-    agents: ["Researcher", "Analyst", "Writer", "Scheduler"],
-    mockMissionId: "msn-gtm-001",
-    instruction:
-      "Design a Q3 B2B SaaS go-to-market campaign for an AI observability platform with a $25,000 paid acquisition budget, competitive positioning, launch copy, and a 6-week rollout schedule.",
+    title: "Multi-Agent Collaboration",
+    desc: "Orchestrator and specialized agents share live context graphs to solve complex initiatives concurrently.",
+    icon: Users,
   },
   {
-    title: "Competitor Architecture Audit",
-    badge: "Completed Report",
-    summary:
-      "Benchmark 4 autonomous agent platforms across latency, pricing, and governance to produce a board battlecard.",
-    agents: ["Researcher", "Analyst", "Writer", "Scheduler"],
-    mockMissionId: "msn-audit-002",
-    instruction:
-      "Conduct a deep technical and pricing audit of our top 4 autonomous agent orchestration competitors, synthesize differentiation gaps, and draft an executive battlecard.",
+    title: "Intelligent Delegation",
+    desc: "Hierarchical state machine decomposes vague executive goals into deterministic, verifiable subtasks.",
+    icon: Layers,
   },
   {
-    title: "Hackathon Operations Plan",
-    badge: "Multi-Stage DAG",
-    summary:
-      "Plan a 48-hour global developer hackathon for 500 builders with GPU budget caps, rubric, and run-of-show.",
-    agents: ["Researcher", "Analyst", "Writer", "Scheduler"],
-    mockMissionId: "msn-hack-003",
-    instruction:
-      "Plan a 48-hour global AI developer hackathon for 500 participants including sponsor outreach, cloud credit budgeting, judging rubric, and run-of-show schedule.",
+    title: "Automated Research",
+    desc: "Deep Researcher synthesizes market TAM, competitor pricing, and regulatory filings with citations.",
+    icon: Search,
+  },
+  {
+    title: "Document Generation",
+    desc: "Executive Writer produces board-ready memos, financial tables, and RFP packets exportable to PDF.",
+    icon: FileText,
+  },
+  {
+    title: "Smart Workflows",
+    desc: "Dynamic dependency routing coordinates Research, Analysis, Writing, and Scheduling in parallel.",
+    icon: Zap,
+  },
+  {
+    title: "Real-Time Monitoring",
+    desc: "Watch every node transition and inter-agent message inside a live React Flow canvas and SSE terminal.",
+    icon: Activity,
+  },
+  {
+    title: "Human-in-the-Loop Control",
+    desc: "High-stakes budgets and external communications pause automatically for operator sign-off or parameter edits.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Automated Reports",
+    desc: "Completed missions archive structured spreadsheets, roadmaps, and printable executive summaries.",
+    icon: BarChart3,
   },
 ];
 
 export default function LandingPage() {
-  const useMocks = process.env.NEXT_PUBLIC_USE_MOCKS === "true";
-
   return (
-    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
-      {/* Subtle Top Grid Glow */}
-      <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 h-96 w-[44rem] -translate-x-1/2 rounded-full bg-cyan-500/10 blur-3xl" />
-      </div>
+    <div className="flex min-h-screen flex-col">
+      <PublicNavbar />
 
-      {/* Header */}
-      <header className="relative z-10 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-400/30 bg-cyan-400/10 text-cyan-400 shadow-lg shadow-cyan-500/10">
-              <Cpu className="h-5 w-5" />
-            </div>
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="py-14 sm:py-20">
+          <div className="mx-auto grid max-w-[1240px] grid-cols-1 items-center gap-11 px-4 sm:px-6 lg:grid-cols-[1.08fr_0.92fr]">
             <div>
-              <span className="text-sm font-bold tracking-wider text-slate-100">
-                NEXORA <span className="text-cyan-400">AI</span>
-              </span>
-              <span className="ml-2 hidden rounded border border-slate-800 bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] text-slate-400 sm:inline-block">
-                AUTONOMOUS WORKFORCE
-              </span>
+              <div className="hero-pill-shimmer mb-5 inline-flex items-center gap-2.5 rounded-full border border-indigo-500/40 bg-gradient-to-r from-indigo-500/15 to-cyan-500/15 px-3.5 py-1.5 text-xs font-semibold text-indigo-200">
+                <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#06b6d4] animate-pulse" />
+                <span>NEXORA v4.5 • Autonomous Multi-Agent OS</span>
+              </div>
+
+              <h1 className="text-4xl font-extrabold leading-[1.08] tracking-[-0.03em] text-slate-50 sm:text-5xl lg:text-[3.55rem]">
+                Deploy an Entire{" "}
+                <span className="gradient-text">Autonomous AI Workforce</span>{" "}
+                in One Prompt.
+              </h1>
+
+              <p className="mt-4 text-lg font-semibold text-slate-200">
+                One Instruction. Multiple Intelligent Agents. One Completed
+                Mission.
+              </p>
+
+              <p className="mt-3 max-w-[560px] text-base leading-relaxed text-slate-400">
+                NEXORA AI turns a single strategic instruction into coordinated
+                research, financial modeling, executive writing, and timeline
+                scheduling — governed by Human-in-the-Loop approval gates.
+              </p>
+
+              <div className="mt-7 flex flex-wrap gap-3.5">
+                <Link href="/signup">
+                  <Button variant="primary" size="lg">
+                    Get Started Free
+                  </Button>
+                </Link>
+                <Link href="/mission-control">
+                  <Button variant="secondary" size="lg">
+                    <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#06b6d4] animate-pulse" />
+                    Launch Live Mission Control
+                  </Button>
+                </Link>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-8 border-t border-white/[0.08] pt-5">
+                <div>
+                  <strong className="block text-xl font-extrabold text-slate-50">
+                    5 Agents
+                  </strong>
+                  <span className="text-xs text-slate-400">
+                    Coordinated in Real Time
+                  </span>
+                </div>
+                <div>
+                  <strong className="block text-xl font-extrabold text-slate-50">
+                    100% HITL
+                  </strong>
+                  <span className="text-xs text-slate-400">
+                    Human Approval Governance
+                  </span>
+                </div>
+                <div>
+                  <strong className="block text-xl font-extrabold text-slate-50">
+                    12.4x
+                  </strong>
+                  <span className="text-xs text-slate-400">
+                    Faster Strategy Execution
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
 
-          <Link href="/mission-control">
-            <Button size="sm">
-              Enter Workspace
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
-          </Link>
-        </div>
-      </header>
-
-      {/* Main Hero */}
-      <main className="relative z-10 flex-1">
-        <section className="mx-auto max-w-6xl px-4 pb-14 pt-16 sm:px-6 sm:pt-24">
-          <div className="mx-auto max-w-3xl text-center">
-            <Badge tone="cyan" className="mb-5">
-              <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
-              Deterministic DAG Orchestration + HITL Governance
-            </Badge>
-
-            <h1 className="text-4xl font-extrabold tracking-tight text-slate-50 sm:text-6xl">
-              NEXORA <span className="text-cyan-400">AI</span>
-            </h1>
-
-            <p className="mt-3 text-lg font-medium text-cyan-300/90 sm:text-xl">
-              The Autonomous AI Workforce
-            </p>
-
-            <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base">
-              Issue a single strategic directive and watch specialized Researcher,
-              Analyst, Writer, and Scheduler agents collaborate across a live
-              dependency graph — with real-time SSE telemetry and Human-in-the-Loop
-              budget approval gates.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Link href="/mission-control">
-                <Button size="lg">
-                  Enter Workspace
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </Link>
-              <Link href="/agents">
-                <Button variant="secondary" size="lg">
-                  Explore Workforce
-                </Button>
-              </Link>
-            </div>
-          </div>
-
-          {/* Core Capabilities Strip */}
-          <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <Card className="p-4 bg-slate-900/60">
-              <div className="flex items-center gap-2.5 text-cyan-400">
-                <GitBranch className="h-4 w-4" />
-                <h2 className="text-sm font-semibold text-slate-100">
-                  Live Agent DAG
-                </h2>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                Inspect every node&apos;s execution state, upstream dependencies, and
-                structured JSON payloads in real time.
-              </p>
-            </Card>
-
-            <Card className="p-4 bg-slate-900/60">
-              <div className="flex items-center gap-2.5 text-amber-400">
-                <ShieldCheck className="h-4 w-4" />
-                <h2 className="text-sm font-semibold text-slate-100">
-                  HITL Approval Gates
-                </h2>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                Pause high-stakes budget commitments for human review, adjust
-                spend caps inline, and resume safely.
-              </p>
-            </Card>
-
-            <Card className="p-4 bg-slate-900/60">
-              <div className="flex items-center gap-2.5 text-emerald-400">
-                <Terminal className="h-4 w-4" />
-                <h2 className="text-sm font-semibold text-slate-100">
-                  SSE Stream &amp; Print Vault
-                </h2>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
-                Follow millisecond agent logs via Server-Sent Events and export
-                final strategic deliverables to PDF.
-              </p>
-            </Card>
+            <HeroPromptWidget />
           </div>
         </section>
 
-        {/* Interactive Mission Preview Cards */}
-        <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-          <div className="mb-6 flex items-center justify-between">
-            <div>
-              <h2 className="text-lg font-semibold text-slate-100 sm:text-xl">
-                Interactive Mission Scenarios
+        {/* How It Works 3-Step Flow */}
+        <section id="how-it-works" className="py-16">
+          <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+            <div className="mx-auto mb-12 max-w-2xl text-center">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-cyan-400">
+                Orchestration Lifecycle
+              </span>
+              <h2 className="mt-2.5 text-3xl font-extrabold tracking-tight text-slate-50 sm:text-4xl">
+                How NEXORA Executes Every Mission
               </h2>
-              <p className="text-xs text-slate-400 sm:text-sm">
-                Select a preset workflow to inspect its live DAG or launch directly
-                in Mission Control.
+              <p className="mt-3 text-base text-slate-400">
+                From plain-English intent to governed, board-ready output in
+                three deterministic stages.
               </p>
             </div>
-            <Layers className="hidden h-5 w-5 text-slate-500 sm:block" />
+
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              <article className="surface-card p-7">
+                <span className="mb-4 inline-block rounded-full border border-cyan-500/30 bg-cyan-500/12 px-2.5 py-1 font-mono text-xs font-bold text-cyan-400">
+                  STEP 01
+                </span>
+                <h3 className="mb-2.5 text-lg font-bold text-slate-100">
+                  1. Single Instruction
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-400">
+                  Enter one high-level business objective in Command Center. No
+                  brittle flowcharts or manual prompt chaining required.
+                </p>
+              </article>
+
+              <article className="surface-card p-7">
+                <span className="mb-4 inline-block rounded-full border border-cyan-500/30 bg-cyan-500/12 px-2.5 py-1 font-mono text-xs font-bold text-cyan-400">
+                  STEP 02
+                </span>
+                <h3 className="mb-2.5 text-lg font-bold text-slate-100">
+                  2. Autonomous Multi-Agent Orchestration
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-400">
+                  Orchestrator dispatches tasks across Research, Data Analysis,
+                  Executive Writing, and Scheduling agents with live telemetry.
+                </p>
+              </article>
+
+              <article className="surface-card p-7">
+                <span className="mb-4 inline-block rounded-full border border-cyan-500/30 bg-cyan-500/12 px-2.5 py-1 font-mono text-xs font-bold text-cyan-400">
+                  STEP 03
+                </span>
+                <h3 className="mb-2.5 text-lg font-bold text-slate-100">
+                  3. Human-Approved Deliverable
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-400">
+                  High-risk financial or external actions pause in the Approvals
+                  Queue. Once approved, NEXORA compiles verified deliverables.
+                </p>
+              </article>
+            </div>
           </div>
+        </section>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {PREVIEW_SCENARIOS.map((scenario) => {
-              const targetHref = useMocks
-                ? `/mission-control?missionId=${encodeURIComponent(scenario.mockMissionId)}`
-                : `/mission-control?preset=${encodeURIComponent(scenario.instruction)}`;
+        {/* 8 Core Capabilities Grid */}
+        <section id="capabilities" className="py-16 pb-24">
+          <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
+            <div className="mx-auto mb-12 max-w-2xl text-center">
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-cyan-400">
+                Platform Capabilities
+              </span>
+              <h2 className="mt-2.5 text-3xl font-extrabold tracking-tight text-slate-50 sm:text-4xl">
+                Built for Enterprise Autonomous Operations
+              </h2>
+              <p className="mt-3 text-base text-slate-400">
+                Eight integrated pillars uniting multi-agent intelligence with
+                deterministic human governance.
+              </p>
+            </div>
 
-              return (
-                <Link key={scenario.title} href={targetHref} className="group block">
-                  <Card
-                    elevated
-                    className="flex h-full flex-col justify-between p-5 hover:border-cyan-400/50 hover:shadow-cyan-500/10"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <Badge tone="cyan">{scenario.badge}</Badge>
-                        <ArrowRight className="h-4 w-4 text-slate-500 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-cyan-400" />
-                      </div>
-                      <h3 className="mt-4 text-base font-semibold text-slate-100 group-hover:text-cyan-300 transition-colors">
-                        {scenario.title}
-                      </h3>
-                      <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                        {scenario.summary}
-                      </p>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {CAPABILITIES.map((cap) => {
+                const Icon = cap.icon;
+                return (
+                  <article key={cap.title} className="surface-card p-6">
+                    <div className="mb-4 grid h-10 w-10 place-items-center rounded-xl border border-indigo-500/30 bg-gradient-to-br from-indigo-500/20 to-cyan-500/15 text-indigo-300">
+                      <Icon className="h-5 w-5" />
                     </div>
-
-                    <div className="mt-5 flex flex-wrap gap-1.5 border-t border-slate-800/80 pt-3.5">
-                      {scenario.agents.map((agent) => (
-                        <span
-                          key={agent}
-                          className="rounded-md border border-slate-800 bg-slate-950 px-2 py-0.5 font-mono text-[11px] text-slate-300"
-                        >
-                          {agent}
-                        </span>
-                      ))}
-                    </div>
-                  </Card>
-                </Link>
-              );
-            })}
+                    <h3 className="mb-2 text-base font-bold text-slate-100">
+                      {cap.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-slate-400">
+                      {cap.desc}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
-      <footer className="relative z-10 border-t border-slate-800/80 bg-slate-950">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-slate-500 sm:flex-row sm:px-6">
-          <p>NEXORA AI — Autonomous Multi-Agent Orchestration</p>
-          <p className="font-mono text-slate-400">v1.0.0 • Next.js 15 App Router</p>
-        </div>
-      </footer>
+      <PublicFooter />
     </div>
   );
 }

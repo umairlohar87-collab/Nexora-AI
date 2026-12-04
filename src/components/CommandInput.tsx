@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Loader2, Rocket, Sparkles } from "lucide-react";
+import { Loader2, Zap } from "lucide-react";
 import { createMission } from "@/lib/api-client";
 import { PRESET_MISSIONS } from "@/lib/mock-data";
 import { useToast } from "./ToastProvider";
@@ -11,12 +11,20 @@ import { Card } from "./ui/Card";
 
 interface CommandInputProps {
   initialInstruction?: string;
+  statusLabel?: string;
+  onMissionCreated?: (id: string) => void;
 }
 
-export function CommandInput({ initialInstruction = "" }: CommandInputProps) {
+export function CommandInput({
+  initialInstruction = "",
+  statusLabel = "READY",
+  onMissionCreated,
+}: CommandInputProps) {
   const router = useRouter();
   const { pushToast } = useToast();
-  const [instruction, setInstruction] = useState(initialInstruction);
+  const [instruction, setInstruction] = useState(
+    initialInstruction || PRESET_MISSIONS[0].instruction
+  );
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
@@ -35,10 +43,14 @@ export function CommandInput({ initialInstruction = "" }: CommandInputProps) {
       const { id } = await createMission(trimmed);
       pushToast({
         title: "Mission Dispatched",
-        description: `Orchestrator initialized workflow ${id}.`,
+        description: `Orchestrator initialized workflow ${id} across specialist agents.`,
         type: "success",
       });
-      router.push(`/mission-control?missionId=${encodeURIComponent(id)}`);
+      if (onMissionCreated) {
+        onMissionCreated(id);
+      } else {
+        router.push(`/mission-control?missionId=${encodeURIComponent(id)}`);
+      }
     } catch (error) {
       const message =
         error instanceof Error
@@ -49,84 +61,76 @@ export function CommandInput({ initialInstruction = "" }: CommandInputProps) {
         description: message,
         type: "error",
       });
+    } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <Card className="mx-auto w-full max-w-3xl border-slate-800 bg-slate-900/95 p-6 shadow-2xl shadow-slate-950/80 sm:p-8">
-      <div className="mb-5 flex items-start justify-between gap-4">
+    <Card className="border-indigo-500/30 bg-gradient-to-b from-[#0D121F]/95 to-[#0A0E18]/98 p-6">
+      <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-medium text-cyan-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            Command Center
-          </div>
-          <h1 className="mt-3 text-xl font-bold text-slate-100 sm:text-2xl">
-            Dispatch Autonomous Mission
-          </h1>
-          <p className="mt-1 text-xs text-slate-400 sm:text-sm">
-            Describe your objective, budget constraints, and timeline. NEXORA
-            will decompose the goal into an executable multi-agent DAG.
-          </p>
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+            One Instruction Command Center
+          </span>
+          <h2 className="mt-0.5 text-lg font-bold text-slate-100">
+            Deploy Autonomous Multi-Agent Mission
+          </h2>
         </div>
+
+        <span className="font-mono text-xs text-slate-400">
+          STATUS: {statusLabel}
+        </span>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label
-            htmlFor="mission-instruction"
-            className="mb-2 block text-xs font-medium uppercase tracking-wider text-slate-400"
-          >
-            Mission Directive
-          </label>
-          <textarea
-            id="mission-instruction"
-            rows={4}
-            value={instruction}
-            onChange={(e) => setInstruction(e.target.value)}
-            placeholder="e.g., Plan a Q3 enterprise launch campaign with a $25,000 ad budget, competitive audit, messaging brief, and 6-week milestone schedule..."
-            className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400"
-          />
-        </div>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="mission-instruction" className="sr-only">
+          Mission Instruction
+        </label>
+        <textarea
+          id="mission-instruction"
+          rows={3}
+          value={instruction}
+          onChange={(e) => setInstruction(e.target.value)}
+          placeholder="Describe your end-to-end objective (e.g., Launch SaaS Go-To-Market & Budget Plan)..."
+          className="min-h-[92px] w-full resize-y rounded-xl border border-white/15 bg-[#06080F]/85 px-4 py-3.5 text-[0.95rem] text-slate-100 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+        />
 
-        {/* Preset Mission Pills */}
-        <div>
-          <p className="mb-2 text-xs font-medium text-slate-400">
-            Quick-fill presets:
-          </p>
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3.5">
           <div className="flex flex-wrap gap-2">
-            {PRESET_MISSIONS.map((preset) => (
-              <button
-                key={preset.label}
-                type="button"
-                onClick={() => setInstruction(preset.instruction)}
-                className="rounded-full border border-slate-700 bg-slate-950/90 px-3 py-1.5 text-xs font-medium text-slate-300 transition-all duration-150 hover:border-cyan-400/50 hover:bg-cyan-400/10 hover:text-cyan-300 cursor-pointer"
-              >
-                + {preset.label}
-              </button>
-            ))}
+            {PRESET_MISSIONS.map((preset) => {
+              const isSelected = instruction === preset.instruction;
+              return (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => setInstruction(preset.instruction)}
+                  className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer ${
+                    isSelected
+                      ? "border-indigo-500 bg-indigo-500/20 text-slate-100"
+                      : "border-white/[0.08] bg-white/[0.04] text-slate-400 hover:border-indigo-500/60 hover:text-slate-100"
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              );
+            })}
           </div>
-        </div>
-
-        <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-slate-800 pt-4 sm:flex-row sm:items-center">
-          <span className="font-mono text-xs text-slate-500">
-            Agents ready: Researcher • Analyst • Writer • Scheduler
-          </span>
 
           <Button
             type="submit"
             disabled={!instruction.trim() || isSubmitting}
-            size="lg"
+            variant="primary"
           >
             {isSubmitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Initializing DAG...
+                Deploying...
               </>
             ) : (
               <>
-                <Rocket className="h-4 w-4" />
-                Launch Mission
+                <Zap className="h-4 w-4" />
+                Deploy Workforce
               </>
             )}
           </Button>

@@ -2,47 +2,41 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   AlertTriangle,
-  ArrowLeft,
   CheckCircle2,
   FileText,
-  Layers,
   Loader2,
-  RefreshCw,
+  RotateCcw,
 } from "lucide-react";
 import { ActivityFeed } from "@/components/ActivityFeed";
 import { AgentGraph } from "@/components/AgentGraph";
 import { ApprovalBanner } from "@/components/ApprovalBanner";
 import { CommandInput } from "@/components/CommandInput";
 import { NodeInspector } from "@/components/NodeInspector";
-import { Badge, type BadgeTone } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { getMission, getPendingApprovals } from "@/lib/api-client";
-import type {
-  ApprovalGate,
-  Mission,
-  MissionStatus,
-  TaskNode,
-} from "@/lib/types";
-
-const MISSION_STATUS_TONE: Record<MissionStatus, BadgeTone> = {
-  PENDING: "neutral",
-  RUNNING: "cyan",
-  AWAITING_APPROVAL: "amber",
-  COMPLETED: "emerald",
-  FAILED: "red",
-};
+import {
+  getMission,
+  getPendingApprovals,
+  isMocksEnabled,
+} from "@/lib/api-client";
+import type { ApprovalGate, Mission, TaskNode } from "@/lib/types";
 
 function MissionControlContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
-  const missionId = searchParams.get("missionId");
+  const queryMissionId = searchParams.get("missionId");
   const presetInstruction = searchParams.get("preset") ?? "";
+
+  // When in mock mode and no missionId is specified, load the live demo mission msn-gtm-001 so the full Command Center + DAG + Terminal matches the prototype immediately!
+  const effectiveMissionId =
+    queryMissionId ?? (isMocksEnabled() ? "msn-gtm-001" : null);
 
   const [mission, setMission] = useState<Mission | null>(null);
   const [matchingGate, setMatchingGate] = useState<ApprovalGate | null>(null);
+  const [pendingCount, setPendingCount] = useState(2);
   const [selectedTask, setSelectedTask] = useState<TaskNode | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -51,13 +45,17 @@ function MissionControlContent() {
     setLoading(true);
     setError(null);
     try {
-      const data = await getMission(id);
+      const [data, gates] = await Promise.all([
+        getMission(id),
+        getPendingApprovals().catch(() => [] as ApprovalGate[]),
+      ]);
       setMission(data);
+      setPendingCount(gates.length);
       if (data.status === "AWAITING_APPROVAL") {
-        const gates = await getPendingApprovals().catch(() => []);
-        const foundGate =
-          gates.find((g) => g.missionId === id && g.status === "PENDING") ?? null;
-        setMatchingGate(foundGate);
+        setMatchingGate(
+          gates.find((g) => g.missionId === id && g.status === "PENDING") ??
+            null
+        );
       } else {
         setMatchingGate(null);
       }
@@ -73,123 +71,154 @@ function MissionControlContent() {
 
   useEffect(() => {
     setSelectedTask(null);
-    if (!missionId) {
+    if (!effectiveMissionId) {
       setMission(null);
       setError(null);
+      void getPendingApprovals()
+        .then((gates) => setPendingCount(gates.length))
+        .catch(() => {});
       return;
     }
-    void loadMission(missionId);
-  }, [missionId, loadMission]);
+    void loadMission(effectiveMissionId);
+  }, [effectiveMissionId, loadMission]);
 
-  // Empty missionId -> centered CommandInput hero
-  if (!missionId) {
-    return (
-      <div className="flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center py-6">
-        <CommandInput initialInstruction={presetInstruction} />
-      </div>
-    );
-  }
-
-  if (loading && !mission) {
-    return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-3">
-        <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
-        <p className="font-mono text-xs text-slate-400">
-          Loading DAG telemetry for {missionId}...
-        </p>
-      </div>
-    );
-  }
-
-  if (error || !mission) {
-    return (
-      <Card className="mx-auto mt-10 max-w-xl border-red-500/40 p-6 text-center">
-        <AlertTriangle className="mx-auto h-8 w-8 text-red-400" />
-        <h1 className="mt-3 text-lg font-semibold text-slate-100">
-          Unable to Load Mission
-        </h1>
-        <p className="mt-1 text-sm text-slate-400">
-          {error ?? "Mission record was not found."}
-        </p>
-        <div className="mt-5 flex items-center justify-center gap-3">
-          <Link href="/mission-control">
-            <Button variant="secondary" size="sm">
-              <ArrowLeft className="h-4 w-4" />
-              New Mission
-            </Button>
-          </Link>
-          <Button size="sm" onClick={() => void loadMission(missionId)}>
-            <RefreshCw className="h-4 w-4" />
-            Retry
-          </Button>
-        </div>
-      </Card>
-    );
-  }
+  const activeMissionsKpi =
+    mission &&
+    (mission.status === "RUNNING" || mission.status === "AWAITING_APPROVAL")
+      ? 1
+      : 0;
+  const tasksCompletedKpi =
+    142 +
+    (mission
+      ? mission.tasks.filter((t) => t.status === "COMPLETED").length
+      : 0);
 
   return (
-    <div className="space-y-5">
-      {/* Mission Header */}
-      <div className="flex flex-col gap-4 border-b border-slate-800 pb-4 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Link
-              href="/mission-control"
-              className="inline-flex items-center gap-1 rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-300 transition-colors hover:border-slate-700 hover:text-slate-100"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              New Mission
-            </Link>
-            <span className="font-mono text-xs text-slate-400">
-              {mission.id}
-            </span>
-            <Badge tone={MISSION_STATUS_TONE[mission.status]}>
-              {mission.status}
-            </Badge>
-          </div>
-          <h1 className="mt-2.5 text-base font-semibold text-slate-100 sm:text-lg">
-            {mission.instruction}
+    <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+            Mission Control
+          </span>
+          <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-50 sm:text-[1.65rem]">
+            Autonomous Workforce Command
           </h1>
+          <p className="text-sm text-slate-400">
+            Issue a single instruction and monitor live multi-agent
+            orchestration.
+          </p>
         </div>
 
-        <div className="flex shrink-0 flex-wrap items-center gap-2">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => void loadMission(mission.id)}
-          >
-            <RefreshCw className="h-3.5 w-3.5" />
-            Refresh
-          </Button>
-
-          {mission.status === "COMPLETED" ? (
-            <Link href={`/deliverables/${encodeURIComponent(mission.id)}`}>
-              <Button variant="emerald" size="sm">
-                <FileText className="h-4 w-4" />
-                View Deliverable
-              </Button>
-            </Link>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link href="/approvals">
+            <Button variant="ghost" size="sm">
+              Approvals Queue ({pendingCount})
+            </Button>
+          </Link>
+          {effectiveMissionId ? (
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => void loadMission(effectiveMissionId)}
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              Refresh Canvas
+            </Button>
           ) : null}
         </div>
       </div>
 
-      {/* Top Conditional HITL Approval Banner */}
-      <ApprovalBanner
-        mission={mission}
-        approvalGate={matchingGate}
-        onResolved={() => {
-          void loadMission(mission.id);
+      {/* 4 KPI Summary Cards (Matching Prototype) */}
+      <section
+        className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        aria-label="Key Performance Indicators"
+      >
+        <Card className="p-5 flex flex-col gap-2">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
+            <span>Active Missions</span>
+            <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#06b6d4] animate-pulse" />
+          </div>
+          <div className="text-3xl font-extrabold tracking-tight text-slate-50">
+            {activeMissionsKpi}
+          </div>
+          <div className="font-mono text-xs text-emerald-400">
+            Live state machine synced
+          </div>
+        </Card>
+
+        <Card className="p-5 flex flex-col gap-2">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
+            <span>Autonomous Tasks Completed</span>
+            <span className="h-2 w-2 rounded-full bg-indigo-400 shadow-[0_0_10px_#6366f1] animate-pulse" />
+          </div>
+          <div className="text-3xl font-extrabold tracking-tight text-slate-50">
+            {tasksCompletedKpi}
+          </div>
+          <div className="font-mono text-xs text-emerald-400">
+            +14% vs last 7 days
+          </div>
+        </Card>
+
+        <Card className="p-5 flex flex-col gap-2">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
+            <span>Hours Saved</span>
+            <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981] animate-pulse" />
+          </div>
+          <div className="text-3xl font-extrabold tracking-tight text-slate-50">
+            318.5h
+          </div>
+          <div className="font-mono text-xs text-emerald-400">
+            Est. $47,775 labor value
+          </div>
+        </Card>
+
+        <Card className="p-5 flex flex-col gap-2">
+          <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
+            <span>Pending Human Approvals</span>
+            <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b] animate-pulse" />
+          </div>
+          <div className="text-3xl font-extrabold tracking-tight text-slate-50">
+            {pendingCount}
+          </div>
+          <div
+            className={`font-mono text-xs ${
+              pendingCount > 0 ? "text-amber-400" : "text-emerald-400"
+            }`}
+          >
+            {pendingCount > 0 ? "Requires operator review" : "All gates cleared"}
+          </div>
+        </Card>
+      </section>
+
+      {/* "One Instruction" Command Center */}
+      <CommandInput
+        initialInstruction={presetInstruction || mission?.instruction || ""}
+        statusLabel={mission?.status ?? "STANDBY"}
+        onMissionCreated={(newId) => {
+          router.push(`/mission-control?missionId=${encodeURIComponent(newId)}`);
         }}
       />
 
+      {/* Conditional HITL Approval Banner */}
+      {mission ? (
+        <ApprovalBanner
+          mission={mission}
+          approvalGate={matchingGate}
+          onResolved={() => {
+            void loadMission(mission.id);
+          }}
+        />
+      ) : null}
+
       {/* Completed Banner */}
-      {mission.status === "COMPLETED" ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-3">
+      {mission?.status === "COMPLETED" ? (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3">
           <div className="flex items-center gap-2.5">
             <CheckCircle2 className="h-5 w-5 text-emerald-400" />
             <p className="text-sm font-medium text-emerald-200">
-              Mission completed — all agent nodes succeeded and deliverable report
-              is ready.
+              Mission {mission.id} completed — executive deliverable compiled
+              and ready for PDF export.
             </p>
           </div>
           <Link href={`/deliverables/${encodeURIComponent(mission.id)}`}>
@@ -201,76 +230,65 @@ function MissionControlContent() {
         </div>
       ) : null}
 
-      {/* Middle: Live Agent DAG Graph */}
-      <section aria-label="Agent Execution DAG">
-        <div className="mb-2 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Layers className="h-4 w-4 text-cyan-400" />
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
-              Agent Execution DAG ({mission.tasks.length} Nodes)
-            </h2>
-          </div>
-          <span className="text-xs text-slate-500">
-            Click any node to inspect inputs &amp; outputs
-          </span>
-        </div>
-
-        <AgentGraph
-          tasks={mission.tasks}
-          selectedTaskId={selectedTask?.id}
-          onSelectTask={(task) => setSelectedTask(task)}
-        />
-      </section>
-
-      {/* Bottom Split: ActivityFeed + Task Summary / Inspector trigger */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <ActivityFeed missionId={mission.id} />
-        </div>
-
-        <Card className="flex h-72 flex-col justify-between p-4">
-          <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Node Quick Inspector
-            </h3>
-            <p className="mt-1 text-xs text-slate-500">
-              Select a task node from the DAG or list below to inspect JSON
-              context and outputs.
+      {/* Lower Workspace: Live Agent DAG Canvas + Real-Time Activity Terminal */}
+      {effectiveMissionId ? (
+        loading && !mission ? (
+          <Card className="flex min-h-[360px] flex-col items-center justify-center gap-3 p-8">
+            <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
+            <p className="font-mono text-xs text-slate-400">
+              Syncing live DAG telemetry for {effectiveMissionId}...
             </p>
-
-            <div className="mt-3 space-y-2 overflow-y-auto max-h-40 pr-1">
-              {mission.tasks.map((task) => (
-                <button
-                  key={task.id}
-                  type="button"
-                  onClick={() => setSelectedTask(task)}
-                  className={`flex w-full items-center justify-between rounded-lg border px-3 py-2 text-left text-xs transition-colors cursor-pointer ${
-                    selectedTask?.id === task.id
-                      ? "border-cyan-400/60 bg-cyan-400/10 text-cyan-200"
-                      : "border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-700"
-                  }`}
-                >
-                  <span className="font-medium capitalize">
-                    {task.assignedAgent}{" "}
-                    <span className="font-mono text-[10px] text-slate-500">
-                      ({task.id})
-                    </span>
+          </Card>
+        ) : error || !mission ? (
+          <Card className="border-red-500/40 p-6 text-center">
+            <AlertTriangle className="mx-auto h-8 w-8 text-red-400" />
+            <h2 className="mt-3 text-base font-semibold text-slate-100">
+              Unable to Load Mission {effectiveMissionId}
+            </h2>
+            <p className="mt-1 text-sm text-slate-400">
+              {error ?? "Mission record was not found."}
+            </p>
+          </Card>
+        ) : (
+          <section className="grid grid-cols-1 gap-5 xl:grid-cols-[1.45fr_0.95fr]">
+            {/* Left: Visual Node Graph */}
+            <Card className="flex flex-col p-5">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+                    Live Multi-Agent Orchestration Canvas
                   </span>
-                  <span className="font-mono text-[10px] text-slate-400">
-                    {task.status}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
+                  <h2 className="text-base font-bold text-slate-100">
+                    Execution Graph &amp; Delegation Paths ({mission.id})
+                  </h2>
+                </div>
+                <span className="font-mono text-xs text-slate-400">
+                  Click any node to inspect
+                </span>
+              </div>
 
-          <p className="border-t border-slate-800 pt-2.5 font-mono text-[11px] text-slate-500">
-            Drawer opens as overlay on node selection
+              <AgentGraph
+                tasks={mission.tasks}
+                selectedTaskId={selectedTask?.id}
+                onSelectTask={(task) => setSelectedTask(task)}
+              />
+            </Card>
+
+            {/* Right: Real-Time Agent Activity Terminal */}
+            <ActivityFeed missionId={mission.id} />
+          </section>
+        )
+      ) : (
+        <Card className="p-8 text-center">
+          <p className="text-sm text-slate-400">
+            Enter an instruction above and click{" "}
+            <strong className="text-slate-100">Deploy Workforce</strong> to
+            launch a live agent DAG and SSE telemetry stream.
           </p>
         </Card>
-      </div>
+      )}
 
-      {/* Right Slide-in Overlay Drawer */}
+      {/* Right Slide-in Overlay NodeInspector */}
       <NodeInspector
         task={selectedTask}
         onClose={() => setSelectedTask(null)}
