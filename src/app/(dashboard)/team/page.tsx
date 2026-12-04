@@ -18,14 +18,6 @@ const TEAM_MEMBERS = [
       "Designed the deterministic multi-agent state machine, hierarchical task decomposition protocol, tool invocation sandboxes, and Human-in-the-Loop pause/resume gates.",
   },
   {
-    initials: "ZA",
-    name: "Zaheer",
-    role: "Backend Infrastructure, Database & Real-Time Pipelines",
-    stack: ["PostgreSQL", "Event Queues", "Auth & Security"],
-    summary:
-      "Engineered persistent mission state storage, low-latency event streaming pipelines, workspace RBAC isolation, and cryptographic audit logging.",
-  },
-  {
     initials: "AS",
     name: "Ashita",
     role: "AI Research, Prompt Engineering, Dataset Curation & QA Testing",
@@ -78,7 +70,7 @@ export default function TeamPage() {
         </p>
       </div>
 
-      <section className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      <section className="grid grid-cols-1 gap-5 md:grid-cols-3">
         {TEAM_MEMBERS.map((member) => (
           <Card key={member.name} className="flex flex-col gap-3.5 p-6">
             <div className="flex items-center gap-4">
