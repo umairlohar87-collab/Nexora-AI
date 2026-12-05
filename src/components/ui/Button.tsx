@@ -15,7 +15,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-br from-[#6290C8] to-[#376996] text-white font-semibold border border-[#829CBC]/40 shadow-[0_8px_24px_-6px_rgba(98,144,200,0.45)] hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_12px_28px_-4px_rgba(98,144,200,0.6)] disabled:opacity-50 disabled:translate-y-0",
+    "bg-gradient-to-br from-[#6290C8] to-[#376996] text-white font-semibold border border-[#829CBC]/40 shadow-[0_8px_24px_-6px_rgba(98,144,200,0.45)] hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_14px_34px_-4px_rgba(98,144,200,0.7)] disabled:opacity-50 disabled:translate-y-0",
   secondary:
     "bg-[#376996]/35 text-[#DCE9F7] font-semibold border border-[#6290C8]/45 hover:bg-[#376996]/55 hover:shadow-[0_0_20px_-4px_rgba(98,144,200,0.4)] disabled:opacity-50",
   emerald:

@@ -226,6 +226,34 @@
   }
 }
 
+@keyframes seaShadowBreathe {
+  0%,
+  100% {
+    box-shadow:
+      0 14px 36px -14px rgba(10, 20, 42, 0.78),
+      0 0 18px -10px rgba(98, 144, 200, 0.14);
+  }
+  50% {
+    box-shadow:
+      0 18px 42px -12px rgba(10, 20, 42, 0.88),
+      0 0 32px -8px rgba(98, 144, 200, 0.34);
+  }
+}
+
+@keyframes seaShadowPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 12px 34px -10px rgba(10, 20, 42, 0.82),
+      0 0 22px -6px rgba(98, 144, 200, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 20px 46px -10px rgba(10, 20, 42, 0.92),
+      0 0 42px -4px rgba(98, 144, 200, 0.65);
+  }
+}
+
 .view-enter {
   animation: fadeSlideUp 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -242,12 +270,17 @@
   animation: seaShimmer 4s ease-in-out infinite;
 }
 
+.sea-shadow-pulse {
+  animation: seaShadowPulse 3.6s ease-in-out infinite;
+}
+
 /* Glass & Deep Blue Sea Surface Helpers */
 .glass-panel {
   background: var(--bg-glass);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 32px -12px rgba(10, 20, 42, 0.72);
 }
 
 .surface-card {
@@ -258,16 +291,21 @@
   );
   border: 1px solid var(--border-subtle);
   border-radius: 18px;
-  box-shadow: 0 14px 36px -14px rgba(10, 20, 42, 0.72);
-  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 14px 36px -14px rgba(10, 20, 42, 0.75),
+    0 0 18px -10px rgba(98, 144, 200, 0.16);
+  animation: seaShadowBreathe 7s ease-in-out infinite;
+  transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .surface-card:hover {
-  border-color: rgba(98, 144, 200, 0.48);
-  box-shadow: 0 18px 40px -14px rgba(10, 20, 42, 0.8),
-    0 0 24px -10px rgba(98, 144, 200, 0.25);
+  border-color: rgba(98, 144, 200, 0.58);
+  animation-play-state: paused;
+  box-shadow:
+    0 22px 46px -12px rgba(10, 20, 42, 0.9),
+    0 0 36px -6px rgba(98, 144, 200, 0.44);
 }
 
 .gradient-text {
@@ -300,6 +338,8 @@
   .ambient-orb,
   .ocean-wave-layer,
   .hero-pill-shimmer,
+  .sea-shadow-pulse,
+  .surface-card,
   .view-enter,
   .drawer-enter,
   .modal-enter {

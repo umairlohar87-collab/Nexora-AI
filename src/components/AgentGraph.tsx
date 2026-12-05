@@ -36,8 +36,7 @@ type AgentFlowNode = Node<AgentNodeData, "agent">;
 
 const STATUS_BORDER: Record<TaskStatus, string> = {
   STANDBY: "border-[#829CBC]/35",
-  EXECUTING:
-    "border-[#6290C8] animate-pulse shadow-[0_0_26px_-6px_rgba(98,144,200,0.75)]",
+  EXECUTING: "border-[#6290C8] sea-shadow-pulse animate-pulse",
   AWAITING_APPROVAL:
     "border-amber-400 shadow-[0_0_26px_-6px_rgba(245,158,11,0.55)]",
   COMPLETED: "border-emerald-400/75",

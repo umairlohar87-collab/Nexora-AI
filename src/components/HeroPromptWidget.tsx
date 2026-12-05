@@ -60,7 +60,7 @@ export function HeroPromptWidget() {
   };
 
   return (
-    <div className="glass-panel view-enter rounded-3xl p-6 shadow-[0_0_45px_-10px_rgba(98,144,200,0.38)]">
+    <div className="glass-panel view-enter sea-shadow-pulse rounded-3xl p-6">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex gap-1.5" aria-hidden="true">
           <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
