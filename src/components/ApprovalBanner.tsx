@@ -95,11 +95,11 @@ export function ApprovalBanner({
   return (
     <div
       role="alert"
-      className="rounded-xl border border-amber-400/60 bg-amber-400/10 p-4 shadow-lg shadow-amber-500/5 sm:p-5"
+      className="view-enter rounded-xl border border-amber-400/60 bg-amber-400/12 p-4 shadow-lg shadow-amber-500/10 sm:p-5"
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3">
-          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-400/40 bg-amber-400/15 text-amber-300">
+          <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-400/45 bg-amber-400/18 text-amber-300">
             <ShieldAlert className="h-5 w-5" />
           </div>
           <div>
@@ -107,11 +107,11 @@ export function ApprovalBanner({
               <h2 className="text-sm font-semibold text-amber-200">
                 Human-in-the-Loop Approval Required
               </h2>
-              <span className="rounded border border-amber-400/30 bg-slate-950/70 px-2 py-0.5 font-mono text-[11px] text-amber-300">
+              <span className="rounded border border-amber-400/35 bg-[#15274A]/85 px-2 py-0.5 font-mono text-[11px] text-amber-300">
                 {gateId}
               </span>
             </div>
-            <p className="mt-1 text-xs leading-relaxed text-slate-200 sm:text-sm">
+            <p className="mt-1 text-xs leading-relaxed text-slate-100 sm:text-sm">
               {proposedAction}
             </p>
           </div>
@@ -121,7 +121,7 @@ export function ApprovalBanner({
           <div>
             <label
               htmlFor={`budget-${gateId}`}
-              className="mb-1 block text-[11px] font-medium uppercase tracking-wider text-amber-200/80"
+              className="mb-1 block text-[11px] font-medium uppercase tracking-wider text-amber-200/90"
             >
               Proposed Budget (USD)
             </label>
@@ -133,7 +133,7 @@ export function ApprovalBanner({
               value={budget}
               onChange={(e) => setBudget(e.target.value)}
               disabled={submitting !== null}
-              className="w-full sm:w-36 rounded-lg border border-amber-400/40 bg-slate-950 px-3 py-2 font-mono text-sm text-slate-100 focus:border-amber-300 focus:outline-none"
+              className="w-full sm:w-36 rounded-lg border border-amber-400/45 bg-[#15274A] px-3 py-2 font-mono text-sm text-slate-100 focus:border-amber-300 focus:outline-none"
             />
           </div>
 

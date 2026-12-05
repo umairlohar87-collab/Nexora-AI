@@ -39,58 +39,58 @@ export default function LoginPage() {
     <div className="flex min-h-screen flex-col">
       <PublicNavbar />
 
-      <div className="grid flex-1 grid-cols-1 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="view-enter grid flex-1 grid-cols-1 lg:grid-cols-[1.05fr_0.95fr]">
         {/* Left Visual Preview Pane */}
-        <div className="flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-white/[0.08] bg-[#0D121F] p-8 sm:p-12">
+        <div className="flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-[#829CBC]/20 bg-[#1F487E]/55 p-8 sm:p-12">
           <div>
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-cyan-400">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
               Live Autonomous Workforce
             </span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-50">
               Command Multi-Agent Execution with Full Governance.
             </h2>
-            <p className="mt-2.5 text-sm leading-relaxed text-slate-400">
+            <p className="mt-2.5 text-sm leading-relaxed text-[#B6CBE0]">
               Watch Orchestrator, Research, Analyst, Writer, and Scheduler
               agents collaborate in real time while critical approvals wait for
               your sign-off.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/[0.08] bg-[#06080F]/80 p-6 space-y-2.5">
+          <div className="rounded-2xl border border-[#829CBC]/25 bg-[#15274A]/90 p-6 space-y-2.5">
             <div className="flex items-center justify-between pb-1">
-              <span className="font-mono text-xs text-slate-400">
+              <span className="font-mono text-xs text-[#B6CBE0]">
                 LIVE TELEMETRY STREAM • CLUSTER 01
               </span>
               <Badge tone="cyan">Active</Badge>
             </div>
-            <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-3">
+            <div className="flex items-center justify-between rounded-xl border border-[#829CBC]/20 bg-[#1F487E]/45 px-3.5 py-3">
               <div>
-                <strong className="text-sm text-slate-100">
+                <strong className="text-sm text-slate-50">
                   Orchestrator Agent
                 </strong>
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-[#B6CBE0]">
                   Delegating Q3 Enterprise Expansion
                 </div>
               </div>
               <Badge tone="emerald">Synced</Badge>
             </div>
-            <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-3">
+            <div className="flex items-center justify-between rounded-xl border border-[#829CBC]/20 bg-[#1F487E]/45 px-3.5 py-3">
               <div>
-                <strong className="text-sm text-slate-100">
+                <strong className="text-sm text-slate-50">
                   Atlas Deep Researcher
                 </strong>
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-[#B6CBE0]">
                   Scanning 14 competitor pricing matrices
                 </div>
               </div>
               <Badge tone="cyan">Executing</Badge>
             </div>
-            <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-3.5 py-3">
+            <div className="flex items-center justify-between rounded-xl border border-[#829CBC]/20 bg-[#1F487E]/45 px-3.5 py-3">
               <div>
-                <strong className="text-sm text-slate-100">
+                <strong className="text-sm text-slate-50">
                   Quantis Financial Analyst
                 </strong>
-                <div className="text-xs text-slate-400">
+                <div className="text-xs text-[#B6CBE0]">
                   Awaiting HITL sign-off on $25,000 budget
                 </div>
               </div>
@@ -98,13 +98,13 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <div className="rounded-xl border border-indigo-500/25 bg-indigo-500/[0.08] p-5">
-            <blockquote className="text-sm text-slate-200">
+          <div className="rounded-xl border border-[#6290C8]/35 bg-[#376996]/30 p-5">
+            <blockquote className="text-sm text-slate-100">
               &ldquo;NEXORA compressed our 3-week quarterly GTM and budget
               planning cycle into 14 minutes — with complete auditability at
               every financial approval gate.&rdquo;
             </blockquote>
-            <div className="mt-2.5 font-mono text-xs text-slate-400">
+            <div className="mt-2.5 font-mono text-xs text-[#B6CBE0]">
               Elena Rostova • VP Strategy, Vertex Cloud • 99.4% Mission Success
             </div>
           </div>
@@ -113,13 +113,13 @@ export default function LoginPage() {
         {/* Right Form Pane */}
         <div className="flex items-center justify-center p-6 sm:p-12">
           <Card className="w-full max-w-[440px] p-8">
-            <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-cyan-400">
+            <span className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
               Operator Sign In
             </span>
             <h1 className="mt-2 text-2xl font-extrabold text-slate-50">
               Welcome back to NEXORA
             </h1>
-            <p className="mt-1 mb-6 text-sm text-slate-400">
+            <p className="mt-1 mb-6 text-sm text-[#B6CBE0]">
               Sign in to resume missions and review pending approvals.
             </p>
 
@@ -127,7 +127,7 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="login-email"
-                  className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  className="mb-1.5 block text-xs font-semibold text-slate-100"
                 >
                   Work Email
                 </label>
@@ -137,14 +137,14 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="commander@nexora.ai"
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#06080F]/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#829CBC]/25 bg-[#15274A] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-[#829CBC] focus:border-[#6290C8] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="login-password"
-                  className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  className="mb-1.5 block text-xs font-semibold text-slate-100"
                 >
                   Password
                 </label>
@@ -154,20 +154,18 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Enter your password"
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#06080F]/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#829CBC]/25 bg-[#15274A] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-[#829CBC] focus:border-[#6290C8] focus:outline-none"
                 />
               </div>
 
-              {error ? (
-                <p className="text-xs text-red-400">{error}</p>
-              ) : null}
+              {error ? <p className="text-xs text-red-300">{error}</p> : null}
 
               <div className="flex items-center justify-between text-xs">
-                <label className="flex items-center gap-2 text-slate-400 cursor-pointer">
+                <label className="flex items-center gap-2 text-[#B6CBE0] cursor-pointer">
                   <input
                     type="checkbox"
                     defaultChecked
-                    className="accent-indigo-500"
+                    className="accent-[#6290C8]"
                   />
                   <span>Remember me</span>
                 </label>
@@ -178,7 +176,7 @@ export default function LoginPage() {
                     setPassword("NexoraDemo2026!");
                     setError("");
                   }}
-                  className="font-semibold text-cyan-400 hover:underline cursor-pointer"
+                  className="font-semibold text-[#829CBC] hover:text-white hover:underline cursor-pointer"
                 >
                   Fill demo credentials
                 </button>
@@ -189,10 +187,10 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <div className="my-5 flex items-center gap-3 text-xs text-slate-500">
-              <span className="h-px flex-1 bg-white/[0.08]" />
+            <div className="my-5 flex items-center gap-3 text-xs text-[#829CBC]">
+              <span className="h-px flex-1 bg-[#829CBC]/25" />
               <span>OR INSTANT ACCESS</span>
-              <span className="h-px flex-1 bg-white/[0.08]" />
+              <span className="h-px flex-1 bg-[#829CBC]/25" />
             </div>
 
             <Button
@@ -207,15 +205,15 @@ export default function LoginPage() {
                 router.push("/mission-control");
               }}
             >
-              <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
+              <span className="h-2 w-2 rounded-full bg-[#6290C8] animate-pulse" />
               Demo One-Click Login
             </Button>
 
-            <p className="mt-5 text-center text-sm text-slate-400">
+            <p className="mt-5 text-center text-sm text-[#B6CBE0]">
               New to NEXORA AI?{" "}
               <Link
                 href="/signup"
-                className="font-semibold text-cyan-400 hover:underline"
+                className="font-semibold text-[#829CBC] hover:text-white hover:underline"
               >
                 Create an account
               </Link>

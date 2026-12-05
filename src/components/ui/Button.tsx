@@ -15,15 +15,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-gradient-to-br from-indigo-500 to-indigo-600 text-white font-semibold border border-white/15 shadow-[0_8px_24px_-6px_rgba(99,102,241,0.45)] hover:-translate-y-px hover:brightness-110 hover:shadow-[0_12px_28px_-4px_rgba(99,102,241,0.55)] disabled:opacity-50 disabled:translate-y-0",
+    "bg-gradient-to-br from-[#6290C8] to-[#376996] text-white font-semibold border border-[#829CBC]/40 shadow-[0_8px_24px_-6px_rgba(98,144,200,0.45)] hover:-translate-y-0.5 hover:brightness-110 hover:shadow-[0_12px_28px_-4px_rgba(98,144,200,0.6)] disabled:opacity-50 disabled:translate-y-0",
   secondary:
-    "bg-cyan-500/12 text-cyan-300 font-semibold border border-cyan-500/35 hover:bg-cyan-500/20 hover:shadow-[0_0_20px_-4px_rgba(6,182,212,0.35)] disabled:opacity-50",
+    "bg-[#376996]/35 text-[#DCE9F7] font-semibold border border-[#6290C8]/45 hover:bg-[#376996]/55 hover:shadow-[0_0_20px_-4px_rgba(98,144,200,0.4)] disabled:opacity-50",
   emerald:
-    "bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/40 hover:bg-emerald-500/25 disabled:opacity-50",
+    "bg-emerald-500/18 text-emerald-300 font-semibold border border-emerald-400/45 hover:bg-emerald-500/28 disabled:opacity-50",
   "danger-outline":
-    "bg-red-500/12 text-red-300 font-semibold border border-red-500/40 hover:bg-red-500/22 disabled:opacity-50",
+    "bg-red-500/14 text-red-300 font-semibold border border-red-400/45 hover:bg-red-500/24 disabled:opacity-50",
   ghost:
-    "bg-white/[0.04] text-slate-100 font-medium border border-white/[0.08] hover:bg-white/[0.09] hover:border-white/[0.16] disabled:opacity-50",
+    "bg-[#1F487E]/35 text-slate-100 font-medium border border-[#829CBC]/25 hover:bg-[#376996]/45 hover:border-[#6290C8]/55 disabled:opacity-50",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -43,7 +43,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 disabled:cursor-not-allowed cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 whitespace-nowrap transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6290C8] disabled:cursor-not-allowed cursor-pointer ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`}
       {...props}
     >
       {children}

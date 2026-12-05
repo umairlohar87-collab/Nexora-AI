@@ -78,21 +78,21 @@ export default function DeliverablesPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
           Verified Mission Outputs
         </span>
         <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-50 sm:text-[1.65rem]">
           Deliverables &amp; Reports Vault
         </h1>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-[#B6CBE0]">
           Inspect, print, or export Markdown deliverables synthesized by
           completed missions.
         </p>
       </div>
 
-      {/* Filter Bar (matching prototype) */}
+      {/* Filter Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3.5">
-        <div className="inline-flex flex-wrap gap-1.5 rounded-xl border border-white/[0.08] bg-[#0D121F] p-1">
+        <div className="inline-flex flex-wrap gap-1.5 rounded-xl border border-[#829CBC]/25 bg-[#1F487E]/65 p-1">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
@@ -100,8 +100,8 @@ export default function DeliverablesPage() {
               onClick={() => setFilter(cat)}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
                 filter === cat
-                  ? "bg-indigo-500/25 text-slate-100"
-                  : "text-slate-400 hover:text-slate-200"
+                  ? "bg-[#6290C8]/45 text-white"
+                  : "text-[#B6CBE0] hover:text-white"
               }`}
             >
               {cat}
@@ -114,16 +114,16 @@ export default function DeliverablesPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Filter deliverables..."
-          className="w-full sm:w-[290px] rounded-lg border border-white/[0.08] bg-[#06080F]/80 px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+          className="w-full sm:w-[290px] rounded-lg border border-[#829CBC]/25 bg-[#15274A] px-3.5 py-2 text-sm text-slate-100 placeholder:text-[#829CBC] focus:border-[#6290C8] focus:outline-none"
         />
       </div>
 
       {loading ? (
         <div className="flex min-h-[40vh] items-center justify-center">
-          <Loader2 className="h-7 w-7 animate-spin text-cyan-400" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#6290C8]" />
         </div>
       ) : filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/15 p-12 text-center text-sm text-slate-400">
+        <div className="rounded-2xl border border-dashed border-[#829CBC]/35 p-12 text-center text-sm text-[#B6CBE0]">
           No deliverables match your current filter.
         </div>
       ) : (
@@ -137,27 +137,27 @@ export default function DeliverablesPage() {
                 className="flex flex-col gap-3 p-5"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
                     {category}
                   </span>
-                  <span className="font-mono text-xs text-slate-400">
+                  <span className="font-mono text-xs text-[#B6CBE0]">
                     {report.id}
                   </span>
                 </div>
 
-                <h2 className="text-[1.08rem] font-bold text-slate-100">
+                <h2 className="text-[1.08rem] font-bold text-slate-50">
                   {report.title}
                 </h2>
 
-                <p className="line-clamp-3 text-sm text-slate-400">
+                <p className="line-clamp-3 text-sm text-[#DCE9F7]">
                   {report.executiveSummary}
                 </p>
 
-                <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/[0.08] pt-3">
+                <div className="mt-auto flex items-center justify-between gap-2 border-t border-[#829CBC]/20 pt-3">
                   <button
                     type="button"
                     onClick={() => setSelectedInline(report)}
-                    className="text-xs font-semibold text-cyan-400 hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#829CBC] hover:text-white hover:underline cursor-pointer"
                   >
                     Quick Preview →
                   </button>

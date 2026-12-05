@@ -67,18 +67,18 @@ export function CommandInput({
   };
 
   return (
-    <Card className="border-indigo-500/30 bg-gradient-to-b from-[#0D121F]/95 to-[#0A0E18]/98 p-6">
+    <Card className="border-[#6290C8]/35 bg-gradient-to-b from-[#1F487E]/85 to-[#1D3461]/95 p-6">
       <div className="mb-3.5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
             One Instruction Command Center
           </span>
-          <h2 className="mt-0.5 text-lg font-bold text-slate-100">
+          <h2 className="mt-0.5 text-lg font-bold text-slate-50">
             Deploy Autonomous Multi-Agent Mission
           </h2>
         </div>
 
-        <span className="font-mono text-xs text-slate-400">
+        <span className="font-mono text-xs text-[#B6CBE0]">
           STATUS: {statusLabel}
         </span>
       </div>
@@ -93,7 +93,7 @@ export function CommandInput({
           value={instruction}
           onChange={(e) => setInstruction(e.target.value)}
           placeholder="Describe your end-to-end objective (e.g., Launch SaaS Go-To-Market & Budget Plan)..."
-          className="min-h-[92px] w-full resize-y rounded-xl border border-white/15 bg-[#06080F]/85 px-4 py-3.5 text-[0.95rem] text-slate-100 placeholder:text-slate-500 focus:border-cyan-500 focus:outline-none focus:ring-2 focus:ring-cyan-500/20"
+          className="min-h-[92px] w-full resize-y rounded-xl border border-[#829CBC]/30 bg-[#15274A]/90 px-4 py-3.5 text-[0.95rem] text-slate-100 placeholder:text-[#829CBC] focus:border-[#6290C8] focus:outline-none focus:ring-2 focus:ring-[#6290C8]/25"
         />
 
         <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3.5">
@@ -107,8 +107,8 @@ export function CommandInput({
                   onClick={() => setInstruction(preset.instruction)}
                   className={`rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 cursor-pointer ${
                     isSelected
-                      ? "border-indigo-500 bg-indigo-500/20 text-slate-100"
-                      : "border-white/[0.08] bg-white/[0.04] text-slate-400 hover:border-indigo-500/60 hover:text-slate-100"
+                      ? "border-[#6290C8] bg-[#376996]/60 text-white"
+                      : "border-[#829CBC]/25 bg-[#1F487E]/35 text-[#B6CBE0] hover:border-[#6290C8]/70 hover:text-white"
                   }`}
                 >
                   {preset.label}

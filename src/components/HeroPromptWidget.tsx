@@ -60,21 +60,21 @@ export function HeroPromptWidget() {
   };
 
   return (
-    <div className="glass-panel rounded-3xl p-6 shadow-[0_0_40px_-10px_rgba(99,102,241,0.3)]">
+    <div className="glass-panel view-enter rounded-3xl p-6 shadow-[0_0_45px_-10px_rgba(98,144,200,0.38)]">
       <div className="mb-4 flex items-center justify-between">
         <div className="flex gap-1.5" aria-hidden="true">
-          <span className="h-2.5 w-2.5 rounded-full bg-red-500" />
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-          <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+          <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
+          <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
         </div>
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
           Try a Mission Prompt
         </span>
       </div>
 
       <label
         htmlFor="hero-prompt-input"
-        className="mb-2 block text-xs font-semibold text-slate-200"
+        className="mb-2 block text-xs font-semibold text-slate-100"
       >
         Single Executive Instruction
       </label>
@@ -83,7 +83,7 @@ export function HeroPromptWidget() {
         rows={3}
         value={prompt}
         onChange={(e) => setPrompt(e.target.value)}
-        className="w-full rounded-lg border border-white/[0.08] bg-[#06080F]/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+        className="w-full rounded-lg border border-[#829CBC]/25 bg-[#15274A]/90 px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-[#829CBC] focus:border-[#6290C8] focus:outline-none focus:ring-2 focus:ring-[#6290C8]/25"
       />
 
       {/* Preset Pills */}
@@ -98,8 +98,8 @@ export function HeroPromptWidget() {
             }}
             className={`rounded-full border px-3 py-1.5 text-left text-xs font-medium leading-snug transition-all duration-150 cursor-pointer ${
               selectedIdx === idx
-                ? "border-indigo-500 bg-indigo-500/20 text-slate-100"
-                : "border-white/[0.08] bg-white/[0.04] text-slate-400 hover:border-indigo-500/60 hover:text-slate-100"
+                ? "border-[#6290C8] bg-[#376996]/55 text-white"
+                : "border-[#829CBC]/25 bg-[#1F487E]/35 text-[#B6CBE0] hover:border-[#6290C8]/70 hover:text-white"
             }`}
           >
             {preset.label}
@@ -108,27 +108,27 @@ export function HeroPromptWidget() {
       </div>
 
       {/* Live Preview Stream */}
-      <div className="space-y-2 rounded-xl border border-white/[0.08] bg-[#06080F]/85 p-3.5 font-mono text-xs">
-        <div className="flex items-start gap-2 text-slate-400">
-          <span className="shrink-0 font-semibold text-indigo-400">
+      <div className="space-y-2 rounded-xl border border-[#829CBC]/22 bg-[#142548]/95 p-3.5 font-mono text-xs">
+        <div className="flex items-start gap-2 text-[#B6CBE0]">
+          <span className="shrink-0 font-semibold text-[#6290C8]">
             [Orchestrator]
           </span>
           <span>Scoped mission: &ldquo;{activeLabel}&rdquo;</span>
         </div>
-        <div className="flex items-start gap-2 text-slate-400">
-          <span className="shrink-0 font-semibold text-cyan-400">
+        <div className="flex items-start gap-2 text-[#B6CBE0]">
+          <span className="shrink-0 font-semibold text-[#829CBC]">
             [Researcher]
           </span>
           <span>Extracting TAM benchmarks &amp; competitor pricing tiers.</span>
         </div>
-        <div className="flex items-start gap-2 text-slate-400">
-          <span className="shrink-0 font-semibold text-emerald-400">
+        <div className="flex items-start gap-2 text-[#B6CBE0]">
+          <span className="shrink-0 font-semibold text-emerald-300">
             [Data Analyst]
           </span>
           <span>Modeling budget ROI &amp; payback sensitivity.</span>
         </div>
-        <div className="flex items-start gap-2 text-slate-400">
-          <span className="shrink-0 font-semibold text-amber-400">
+        <div className="flex items-start gap-2 text-[#B6CBE0]">
+          <span className="shrink-0 font-semibold text-amber-300">
             [HITL Gate]
           </span>
           <span>Pausing budget commitment for human authorization.</span>

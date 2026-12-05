@@ -23,7 +23,7 @@ export default function DashboardLayout({
   }, []);
 
   return (
-    <div className="flex min-h-screen bg-[#06080F] text-[#F8FAFC]">
+    <div className="flex min-h-screen bg-transparent text-[#F8FAFC]">
       <Sidebar
         collapsed={collapsed}
         mobileOpen={mobileOpen}
@@ -36,7 +36,7 @@ export default function DashboardLayout({
       <div className="flex min-w-0 flex-1 flex-col">
         <Topbar onOpenMobileSidebar={() => setMobileOpen(true)} />
 
-        <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-7">
+        <main className="view-enter mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-7">
           {children}
         </main>
       </div>

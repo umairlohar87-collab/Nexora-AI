@@ -47,24 +47,24 @@ export default function DeliverableDetailPage() {
   if (loading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <Loader2 className="h-7 w-7 animate-spin text-cyan-400" />
+        <Loader2 className="h-7 w-7 animate-spin text-[#6290C8]" />
       </div>
     );
   }
 
   if (error || !report) {
     return (
-      <Card className="mx-auto mt-10 max-w-lg border-red-500/40 p-6 text-center">
-        <AlertTriangle className="mx-auto h-8 w-8 text-red-400" />
-        <h1 className="mt-3 text-lg font-semibold text-slate-100">
+      <Card className="mx-auto mt-10 max-w-lg border-red-400/45 p-6 text-center">
+        <AlertTriangle className="mx-auto h-8 w-8 text-red-300" />
+        <h1 className="mt-3 text-lg font-semibold text-slate-50">
           Deliverable Not Found
         </h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <p className="mt-1 text-sm text-[#B6CBE0]">
           {error ?? "Could not find this mission deliverable."}
         </p>
         <div className="mt-5">
           <Link href="/deliverables">
-            <Button variant="secondary" size="sm">
+            <Button variant="ghost" size="sm">
               <ArrowLeft className="h-4 w-4" />
               Back to Vault
             </Button>
@@ -78,7 +78,7 @@ export default function DeliverableDetailPage() {
     <div className="space-y-4">
       <div data-print-hide="true" className="no-print">
         <Link href="/deliverables">
-          <Button variant="secondary" size="sm">
+          <Button variant="ghost" size="sm">
             <ArrowLeft className="h-4 w-4" />
             Back to Vault
           </Button>

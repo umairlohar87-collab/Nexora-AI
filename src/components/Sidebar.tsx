@@ -104,26 +104,25 @@ export function Sidebar({
 
   return (
     <>
-      {/* Mobile Backdrop */}
       {mobileOpen ? (
         <div
           onClick={onCloseMobile}
           aria-hidden="true"
-          className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-40 bg-[#122243]/70 backdrop-blur-xs lg:hidden"
         />
       ) : null}
 
       <aside
         data-print-hide="true"
         aria-label="Workspace Navigation"
-        className={`no-print fixed lg:sticky top-0 left-0 z-50 flex h-screen shrink-0 flex-col border-r border-white/[0.08] bg-[#0D121F] transition-all duration-200 ${
+        className={`no-print fixed lg:sticky top-0 left-0 z-50 flex h-screen shrink-0 flex-col border-r border-[#829CBC]/20 bg-[#182E57]/95 backdrop-blur-md transition-all duration-200 ${
           collapsed ? "lg:w-[78px]" : "lg:w-[264px]"
         } w-[264px] ${
           mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"
         }`}
       >
         {/* Header */}
-        <div className="flex h-[68px] items-center justify-between border-b border-white/[0.08] px-4">
+        <div className="flex h-[68px] items-center justify-between border-b border-[#829CBC]/20 px-4">
           <Link href="/mission-control" onClick={onCloseMobile}>
             <BrandLogo compact={collapsed} />
           </Link>
@@ -133,7 +132,7 @@ export function Sidebar({
             onClick={onToggleCollapse}
             title={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
             aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-            className="hidden lg:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:bg-white/[0.08] hover:text-white transition-colors cursor-pointer"
+            className="hidden lg:inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#829CBC]/25 bg-[#1F487E]/50 text-[#B6CBE0] hover:bg-[#376996]/60 hover:text-white transition-colors cursor-pointer"
           >
             <ChevronLeft
               className={`h-4 w-4 transition-transform duration-200 ${
@@ -148,7 +147,7 @@ export function Sidebar({
           {groups.map((group) => (
             <div key={group.label} className="pb-2">
               {!collapsed ? (
-                <div className="px-3 pt-2 pb-1.5 font-mono text-[11px] uppercase tracking-[0.09em] text-slate-500">
+                <div className="px-3 pt-2 pb-1.5 font-mono text-[11px] uppercase tracking-[0.09em] text-[#829CBC]">
                   {group.label}
                 </div>
               ) : null}
@@ -170,8 +169,8 @@ export function Sidebar({
                         collapsed ? "lg:justify-center lg:px-2.5" : ""
                       } ${
                         isActive
-                          ? "border border-indigo-500/35 bg-gradient-to-r from-indigo-500/20 to-cyan-500/10 text-slate-50"
-                          : "border border-transparent text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
+                          ? "border border-[#6290C8]/50 bg-gradient-to-r from-[#376996]/60 to-[#6290C8]/25 text-white shadow-sm shadow-[#6290C8]/15"
+                          : "border border-transparent text-[#B6CBE0] hover:bg-[#1F487E]/55 hover:text-white"
                       }`}
                     >
                       <Icon className="h-[18px] w-[18px] shrink-0" />
@@ -184,8 +183,8 @@ export function Sidebar({
                         <span
                           className={`ml-auto rounded-full border px-2 py-0.5 font-mono text-[11px] font-bold ${
                             item.badgeTone === "amber"
-                              ? "border-amber-500/45 bg-amber-500/20 text-amber-300"
-                              : "border-cyan-500/40 bg-cyan-500/20 text-cyan-300"
+                              ? "border-amber-400/45 bg-amber-500/20 text-amber-300"
+                              : "border-[#6290C8]/50 bg-[#6290C8]/25 text-[#E2EDF8]"
                           }`}
                         >
                           {item.badge}
@@ -200,14 +199,14 @@ export function Sidebar({
         </nav>
 
         {/* Footer */}
-        <div className="space-y-2 border-t border-white/[0.08] p-3">
+        <div className="space-y-2 border-t border-[#829CBC]/20 p-3">
           {!collapsed ? (
-            <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/[0.07] px-3 py-2.5">
+            <div className="rounded-lg border border-emerald-400/25 bg-emerald-500/10 px-3 py-2.5">
               <div className="flex items-center gap-2 text-xs font-semibold text-emerald-300">
                 <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981] animate-pulse" />
                 <span>Orchestrator Online</span>
               </div>
-              <div className="mt-0.5 font-mono text-[11px] text-slate-400">
+              <div className="mt-0.5 font-mono text-[11px] text-[#B6CBE0]">
                 Cluster: us-east-nexora-01
               </div>
             </div>
@@ -217,7 +216,7 @@ export function Sidebar({
             href="/"
             onClick={onCloseMobile}
             title="Public Landing"
-            className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-400 hover:bg-white/[0.04] hover:text-slate-100 transition-colors ${
+            className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-[#B6CBE0] hover:bg-[#1F487E]/55 hover:text-white transition-colors ${
               collapsed ? "lg:justify-center lg:px-2.5" : ""
             }`}
           >

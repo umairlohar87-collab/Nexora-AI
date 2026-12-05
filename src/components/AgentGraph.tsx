@@ -35,13 +35,13 @@ interface AgentNodeData extends Record<string, unknown> {
 type AgentFlowNode = Node<AgentNodeData, "agent">;
 
 const STATUS_BORDER: Record<TaskStatus, string> = {
-  STANDBY: "border-white/[0.12]",
+  STANDBY: "border-[#829CBC]/35",
   EXECUTING:
-    "border-cyan-400 animate-pulse shadow-[0_0_26px_-6px_rgba(6,182,212,0.55)]",
+    "border-[#6290C8] animate-pulse shadow-[0_0_26px_-6px_rgba(98,144,200,0.75)]",
   AWAITING_APPROVAL:
     "border-amber-400 shadow-[0_0_26px_-6px_rgba(245,158,11,0.55)]",
-  COMPLETED: "border-emerald-500/60",
-  FAILED: "border-red-500/70",
+  COMPLETED: "border-emerald-400/75",
+  FAILED: "border-red-400/80",
 };
 
 const STATUS_BADGE_TONE: Record<TaskStatus, BadgeTone> = {
@@ -88,37 +88,37 @@ function AgentNodeComponent({ data }: NodeProps<AgentFlowNode>) {
 
   const barTone =
     task.status === "COMPLETED"
-      ? "bg-emerald-500"
+      ? "bg-emerald-400"
       : task.status === "AWAITING_APPROVAL"
-        ? "bg-amber-500"
+        ? "bg-amber-400"
         : task.status === "FAILED"
-          ? "bg-red-500"
-          : "bg-gradient-to-r from-indigo-500 to-cyan-400";
+          ? "bg-red-400"
+          : "bg-gradient-to-r from-[#6290C8] to-[#829CBC]";
 
   return (
     <div
-      className={`w-[252px] rounded-xl border bg-[#0D121F] p-3.5 text-left transition-all duration-200 cursor-pointer ${
+      className={`w-[252px] rounded-xl border bg-[#1F487E]/90 p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
         STATUS_BORDER[task.status]
       } ${
         isSelected
-          ? "ring-2 ring-indigo-400/80 ring-offset-2 ring-offset-[#06080F]"
+          ? "ring-2 ring-[#6290C8] ring-offset-2 ring-offset-[#1D3461]"
           : ""
       }`}
     >
       <Handle
         type="target"
         position={Position.Left}
-        className="!h-2.5 !w-2.5 !border-2 !border-[#06080F] !bg-cyan-400"
+        className="!h-2.5 !w-2.5 !border-2 !border-[#1D3461] !bg-[#6290C8]"
       />
 
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2">
-          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-indigo-500/35 bg-indigo-500/15 text-cyan-300">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#6290C8]/45 bg-[#1D3461] text-[#829CBC]">
             <Icon className="h-3.5 w-3.5" />
           </div>
           <div>
-            <p className="font-mono text-[10px] text-slate-400">{meta.code}</p>
-            <p className="text-xs font-bold text-slate-100">{meta.label}</p>
+            <p className="font-mono text-[10px] text-[#B6CBE0]">{meta.code}</p>
+            <p className="text-xs font-bold text-slate-50">{meta.label}</p>
           </div>
         </div>
 
@@ -130,11 +130,11 @@ function AgentNodeComponent({ data }: NodeProps<AgentFlowNode>) {
         </Badge>
       </div>
 
-      <p className="mt-2.5 min-h-[34px] line-clamp-2 text-xs leading-relaxed text-slate-400">
+      <p className="mt-2.5 min-h-[34px] line-clamp-2 text-xs leading-relaxed text-[#DCE9F7]">
         {task.objective}
       </p>
 
-      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#15274A]">
         <div
           className={`h-full rounded-full transition-all duration-300 ${barTone}`}
           style={{ width: `${progress}%` }}
@@ -144,7 +144,7 @@ function AgentNodeComponent({ data }: NodeProps<AgentFlowNode>) {
       <Handle
         type="source"
         position={Position.Right}
-        className="!h-2.5 !w-2.5 !border-2 !border-[#06080F] !bg-indigo-400"
+        className="!h-2.5 !w-2.5 !border-2 !border-[#1D3461] !bg-[#829CBC]"
       />
     </div>
   );
@@ -241,12 +241,12 @@ function AgentGraphInner({
         if (!taskMap.has(parentId)) continue;
         const isChildExecuting = child.status === "EXECUTING";
         const strokeColor = isChildExecuting
-          ? "#06B6D4"
+          ? "#6290C8"
           : child.status === "AWAITING_APPROVAL"
             ? "#F59E0B"
             : child.status === "COMPLETED"
               ? "#10B981"
-              : "#475569";
+              : "#829CBC";
 
         result.push({
           id: `${parentId}->${child.id}`,
@@ -285,7 +285,7 @@ function AgentGraphInner({
   }, [fitView, tasks]);
 
   return (
-    <div className="h-[430px] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[#06080F]/85">
+    <div className="h-[430px] w-full overflow-hidden rounded-xl border border-[#829CBC]/25 bg-[#15274A]/90">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -306,7 +306,7 @@ function AgentGraphInner({
           variant={BackgroundVariant.Dots}
           gap={22}
           size={1}
-          color="#1e293b"
+          color="#376996"
         />
         <Controls />
       </ReactFlow>

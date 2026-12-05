@@ -134,13 +134,13 @@ export default function AgentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
           Workforce Roster
         </span>
         <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-50 sm:text-[1.65rem]">
           Agent Workforce Directory &amp; Customizer
         </h1>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-[#B6CBE0]">
           Inspect model engines, toggle tool sandboxes, and calibrate autonomy
           policies.
         </p>
@@ -151,14 +151,14 @@ export default function AgentsPage() {
           <Card key={agent.role} className="flex flex-col gap-4 p-6">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-center gap-3.5">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-indigo-500/45 bg-gradient-to-br from-indigo-500/25 to-cyan-500/20 font-mono text-sm font-bold text-slate-100">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-[#6290C8]/50 bg-gradient-to-br from-[#376996]/60 to-[#6290C8]/35 font-mono text-sm font-bold text-white">
                   {agent.code.slice(0, 2)}
                 </div>
                 <div>
-                  <div className="font-mono text-xs text-slate-400">
+                  <div className="font-mono text-xs text-[#B6CBE0]">
                     {agent.code} • {agent.codename}
                   </div>
-                  <h2 className="text-lg font-bold text-slate-100">
+                  <h2 className="text-lg font-bold text-slate-50">
                     {agent.name}
                   </h2>
                 </div>
@@ -167,35 +167,35 @@ export default function AgentsPage() {
               <Badge tone={STATUS_TONE[agent.status]}>{agent.status}</Badge>
             </div>
 
-            <p className="text-sm leading-relaxed text-slate-400">
+            <p className="text-sm leading-relaxed text-[#DCE9F7]">
               {agent.description}
             </p>
 
-            <div className="grid grid-cols-2 gap-3 rounded-lg border border-white/[0.08] bg-[#06080F]/60 p-3">
+            <div className="grid grid-cols-2 gap-3 rounded-lg border border-[#829CBC]/22 bg-[#15274A]/80 p-3">
               <div>
-                <div className="text-xs text-slate-400">Model Engine</div>
-                <div className="mt-0.5 font-mono text-xs font-semibold text-slate-100">
+                <div className="text-xs text-[#B6CBE0]">Model Engine</div>
+                <div className="mt-0.5 font-mono text-xs font-semibold text-slate-50">
                   {agent.model}
                 </div>
               </div>
               <div>
-                <div className="text-xs text-slate-400">Success Rate</div>
-                <div className="mt-0.5 font-mono text-xs font-semibold text-emerald-400">
+                <div className="text-xs text-[#B6CBE0]">Success Rate</div>
+                <div className="mt-0.5 font-mono text-xs font-semibold text-emerald-300">
                   {agent.successRate}% ({agent.completedTasks} runs)
                 </div>
               </div>
             </div>
 
             <div>
-              <div className="mb-2 text-xs text-slate-400">
+              <div className="mb-2 text-xs text-[#B6CBE0]">
                 Equipped Tools &amp; Autonomy:{" "}
-                <strong className="text-slate-100">{agent.autonomy}</strong>
+                <strong className="text-white">{agent.autonomy}</strong>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {agent.tools.map((tool) => (
                   <span
                     key={tool}
-                    className="rounded-md border border-white/[0.08] bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                    className="rounded-md border border-[#829CBC]/25 bg-[#15274A]/65 px-2.5 py-1 font-mono text-[11px] text-[#DCE9F7]"
                   >
                     {tool}
                   </span>
@@ -220,20 +220,20 @@ export default function AgentsPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="drawer-agent-title"
-          className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex justify-end bg-[#122243]/75 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setEditing(null);
           }}
         >
-          <div className="flex h-full w-full max-w-[460px] flex-col border-l border-white/15 bg-[#0D121F]">
-            <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-5">
+          <div className="drawer-enter flex h-full w-full max-w-[460px] flex-col border-l border-[#6290C8]/40 bg-[#1D3461]">
+            <div className="flex items-center justify-between border-b border-[#829CBC]/20 px-6 py-5">
               <div>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
                   Agent Customizer
                 </span>
                 <h2
                   id="drawer-agent-title"
-                  className="text-lg font-bold text-slate-100"
+                  className="text-lg font-bold text-slate-50"
                 >
                   Configure {editing.name}
                 </h2>
@@ -242,7 +242,7 @@ export default function AgentsPage() {
                 type="button"
                 onClick={() => setEditing(null)}
                 aria-label="Close drawer"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#829CBC]/25 bg-[#1F487E]/60 text-[#B6CBE0] hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -253,7 +253,7 @@ export default function AgentsPage() {
               className="flex flex-1 flex-col overflow-y-auto p-6 space-y-5"
             >
               <div>
-                <label className="mb-2 block text-xs font-semibold text-slate-200">
+                <label className="mb-2 block text-xs font-semibold text-slate-100">
                   Model Engine
                 </label>
                 <select
@@ -261,7 +261,7 @@ export default function AgentsPage() {
                   onChange={(e) =>
                     setEditing({ ...editing, model: e.target.value })
                   }
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#06080F]/80 px-3.5 py-2.5 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#829CBC]/25 bg-[#15274A] px-3.5 py-2.5 text-sm text-slate-100 focus:border-[#6290C8] focus:outline-none"
                 >
                   <option value="Nexora-Reasoning-4.5">
                     Nexora-Reasoning-4.5 (Flagship)
@@ -279,7 +279,7 @@ export default function AgentsPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-semibold text-slate-200">
+                <label className="mb-2 block text-xs font-semibold text-slate-100">
                   Autonomy Level
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -288,8 +288,8 @@ export default function AgentsPage() {
                       key={mode}
                       className={`flex gap-2.5 rounded-lg border p-3 cursor-pointer ${
                         editing.autonomy === mode
-                          ? "border-indigo-500 bg-indigo-500/10"
-                          : "border-white/[0.08] bg-[#06080F]/65"
+                          ? "border-[#6290C8] bg-[#376996]/45"
+                          : "border-[#829CBC]/25 bg-[#15274A]/80"
                       }`}
                     >
                       <input
@@ -299,11 +299,11 @@ export default function AgentsPage() {
                         onChange={() =>
                           setEditing({ ...editing, autonomy: mode })
                         }
-                        className="mt-1 accent-indigo-500"
+                        className="mt-1 accent-[#6290C8]"
                       />
                       <span className="text-xs">
                         <strong className="block text-slate-100">{mode}</strong>
-                        <span className="text-slate-400">
+                        <span className="text-[#B6CBE0]">
                           {mode === "Full Auto"
                             ? "Executes subtasks independently"
                             : "Pauses at HITL approval gate"}
@@ -315,7 +315,7 @@ export default function AgentsPage() {
               </div>
 
               <div>
-                <label className="mb-2 block text-xs font-semibold text-slate-200">
+                <label className="mb-2 block text-xs font-semibold text-slate-100">
                   Equipped Tools
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
@@ -324,7 +324,7 @@ export default function AgentsPage() {
                     return (
                       <label
                         key={tool}
-                        className="flex items-center gap-2 rounded-lg border border-white/[0.08] bg-[#06080F]/65 px-3 py-2.5 text-xs text-slate-200 cursor-pointer"
+                        className="flex items-center gap-2 rounded-lg border border-[#829CBC]/25 bg-[#15274A]/80 px-3 py-2.5 text-xs text-slate-100 cursor-pointer"
                       >
                         <input
                           type="checkbox"
@@ -340,7 +340,7 @@ export default function AgentsPage() {
                                 : ["Web Search"],
                             });
                           }}
-                          className="accent-cyan-500"
+                          className="accent-[#6290C8]"
                         />
                         <span>{tool}</span>
                       </label>
@@ -352,7 +352,7 @@ export default function AgentsPage() {
               <div>
                 <label
                   htmlFor="config-agent-prompt"
-                  className="mb-2 block text-xs font-semibold text-slate-200"
+                  className="mb-2 block text-xs font-semibold text-slate-100"
                 >
                   System Instructions
                 </label>
@@ -363,11 +363,11 @@ export default function AgentsPage() {
                   onChange={(e) =>
                     setEditing({ ...editing, systemPrompt: e.target.value })
                   }
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#06080F]/80 p-3 font-mono text-xs leading-relaxed text-slate-200 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#829CBC]/25 bg-[#15274A] p-3 font-mono text-xs leading-relaxed text-slate-100 focus:border-[#6290C8] focus:outline-none"
                 />
               </div>
 
-              <div className="mt-auto flex justify-end gap-2.5 border-t border-white/[0.08] pt-4">
+              <div className="mt-auto flex justify-end gap-2.5 border-t border-[#829CBC]/20 pt-4">
                 <Button variant="ghost" onClick={() => setEditing(null)}>
                   Cancel
                 </Button>

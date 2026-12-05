@@ -7,12 +7,12 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const TONE_CLASSES: Record<BadgeTone, string> = {
-  neutral: "bg-slate-400/12 text-slate-400 border-slate-400/22",
-  indigo: "bg-indigo-500/16 text-indigo-300 border-indigo-500/40",
-  cyan: "bg-cyan-500/16 text-cyan-300 border-cyan-500/45",
-  emerald: "bg-emerald-500/16 text-emerald-300 border-emerald-500/45",
-  amber: "bg-amber-500/16 text-amber-300 border-amber-500/45",
-  red: "bg-red-500/16 text-red-300 border-red-500/42",
+  neutral: "bg-[#829CBC]/15 text-[#B6CBE0] border-[#829CBC]/30",
+  indigo: "bg-[#376996]/35 text-[#D2E2F4] border-[#6290C8]/45",
+  cyan: "bg-[#6290C8]/22 text-[#E2EDF8] border-[#6290C8]/50",
+  emerald: "bg-emerald-500/18 text-emerald-300 border-emerald-400/45",
+  amber: "bg-amber-500/18 text-amber-300 border-amber-400/45",
+  red: "bg-red-500/18 text-red-300 border-red-400/45",
 };
 
 export function Badge({

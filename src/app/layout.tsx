@@ -32,7 +32,7 @@ export default function RootLayout({
       lang="en"
       className={`dark ${jakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-[#06080F] text-[#F8FAFC] antialiased selection:bg-indigo-500/25 selection:text-cyan-200">
+      <body className="min-h-screen bg-[#1D3461] text-[#F8FAFC] antialiased selection:bg-[#6290C8]/30 selection:text-white">
         <AmbientBackground />
         <div className="relative z-10">
           <ToastProvider>{children}</ToastProvider>

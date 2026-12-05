@@ -5,8 +5,10 @@ export function AmbientBackground() {
       className="ambient-bg no-print"
       aria-hidden="true"
     >
-      <div className="ambient-orb orb-indigo" />
-      <div className="ambient-orb orb-cyan" />
+      <div className="ocean-wave-layer" />
+      <div className="ambient-orb orb-deep" />
+      <div className="ambient-orb orb-bright" />
+      <div className="ambient-orb orb-mist" />
       <div className="grid-overlay" />
     </div>
   );

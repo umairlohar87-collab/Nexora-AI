@@ -124,7 +124,7 @@ export function Topbar({ onOpenMobileSidebar }: TopbarProps) {
           type="button"
           onClick={onOpenMobileSidebar}
           aria-label="Open Navigation Drawer"
-          className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 hover:text-white cursor-pointer"
+          className="inline-flex lg:hidden h-9 w-9 items-center justify-center rounded-lg border border-[#829CBC]/25 bg-[#1F487E]/50 text-[#DCE9F7] hover:text-white cursor-pointer"
         >
           <Menu className="h-5 w-5" />
         </button>
@@ -144,7 +144,7 @@ export function Topbar({ onOpenMobileSidebar }: TopbarProps) {
                 type: "info",
               });
             }}
-            className="max-w-[165px] sm:max-w-none truncate rounded-lg border border-white/[0.08] bg-[#06080F]/75 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-100 focus:border-indigo-500 focus:outline-none cursor-pointer"
+            className="max-w-[165px] sm:max-w-none truncate rounded-lg border border-[#829CBC]/25 bg-[#15274A]/85 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-100 focus:border-[#6290C8] focus:outline-none cursor-pointer"
           >
             <option value="Nexora Enterprise HQ">Nexora Enterprise HQ</option>
             <option value="Q3 Growth Lab">Q3 Growth Lab</option>
@@ -157,33 +157,33 @@ export function Topbar({ onOpenMobileSidebar }: TopbarProps) {
 
       {/* Center: Global Search */}
       <div className="relative hidden md:block flex-1 max-w-[420px]">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#829CBC]" />
         <input
           type="search"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Search missions, agents, deliverables..."
-          className="w-full rounded-lg border border-white/[0.08] bg-[#06080F]/65 py-2 pr-3.5 pl-9 text-sm text-slate-100 placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none"
+          className="w-full rounded-lg border border-[#829CBC]/25 bg-[#15274A]/80 py-2 pr-3.5 pl-9 text-sm text-slate-100 placeholder:text-[#829CBC] focus:border-[#6290C8] focus:outline-none"
         />
 
         {searchQuery.trim() ? (
-          <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-80 overflow-y-auto rounded-xl border border-white/15 bg-[#131A2C] p-1.5 shadow-2xl">
+          <div className="view-enter absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-80 overflow-y-auto rounded-xl border border-[#6290C8]/40 bg-[#1F487E] p-1.5 shadow-2xl">
             {searchMatches.length > 0 ? (
               searchMatches.map((item) => (
                 <Link
                   key={`${item.tag}-${item.label}`}
                   href={item.href}
                   onClick={() => setSearchQuery("")}
-                  className="flex items-center justify-between gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-200 hover:bg-indigo-500/15"
+                  className="flex items-center justify-between gap-2.5 rounded-lg px-3 py-2.5 text-sm text-slate-100 hover:bg-[#376996]/60"
                 >
                   <span className="truncate">{item.label}</span>
-                  <span className="shrink-0 font-mono text-xs text-slate-400">
+                  <span className="shrink-0 font-mono text-xs text-[#B6CBE0]">
                     {item.tag}
                   </span>
                 </Link>
               ))
             ) : (
-              <div className="px-3 py-2.5 text-sm text-slate-400">
+              <div className="px-3 py-2.5 text-sm text-[#B6CBE0]">
                 No matching records found.
               </div>
             )}
@@ -203,19 +203,19 @@ export function Topbar({ onOpenMobileSidebar }: TopbarProps) {
             }}
             aria-label="Notifications"
             aria-expanded={notifOpen}
-            className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-300 hover:border-white/20 hover:text-white cursor-pointer"
+            className="relative inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#829CBC]/25 bg-[#1F487E]/50 text-[#DCE9F7] hover:border-[#6290C8]/60 hover:text-white cursor-pointer"
           >
             <Bell className="h-4 w-4" />
             {unreadCount > 0 ? (
-              <span className="absolute -top-1 -right-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-indigo-500 px-1 font-mono text-[10px] font-bold text-white">
+              <span className="absolute -top-1 -right-1 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#6290C8] px-1 font-mono text-[10px] font-bold text-white">
                 {unreadCount}
               </span>
             ) : null}
           </button>
 
           {notifOpen ? (
-            <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-72 sm:w-80 overflow-hidden rounded-xl border border-white/15 bg-[#131A2C] shadow-2xl">
-              <div className="flex items-center justify-between border-b border-white/[0.08] px-3.5 py-3 text-xs font-semibold text-slate-200">
+            <div className="view-enter absolute right-0 top-[calc(100%+10px)] z-50 w-72 sm:w-80 overflow-hidden rounded-xl border border-[#6290C8]/40 bg-[#1F487E] shadow-2xl">
+              <div className="flex items-center justify-between border-b border-[#829CBC]/20 px-3.5 py-3 text-xs font-semibold text-slate-100">
                 <span>Agent Telemetry Alerts</span>
                 <button
                   type="button"
@@ -224,7 +224,7 @@ export function Topbar({ onOpenMobileSidebar }: TopbarProps) {
                       prev.map((n) => ({ ...n, unread: false }))
                     )
                   }
-                  className="text-cyan-400 hover:underline cursor-pointer"
+                  className="text-[#829CBC] hover:text-white hover:underline cursor-pointer"
                 >
                   Mark all read
                 </button>
@@ -235,13 +235,13 @@ export function Topbar({ onOpenMobileSidebar }: TopbarProps) {
                     key={n.id}
                     href={n.href}
                     onClick={() => setNotifOpen(false)}
-                    className={`block border-b border-white/[0.06] px-3.5 py-2.5 text-xs hover:bg-white/[0.04] ${
-                      n.unread ? "bg-indigo-500/10" : ""
+                    className={`block border-b border-[#829CBC]/15 px-3.5 py-2.5 text-xs hover:bg-[#376996]/45 ${
+                      n.unread ? "bg-[#6290C8]/15" : ""
                     }`}
                   >
                     <div className="font-semibold text-slate-100">{n.title}</div>
-                    <div className="mt-0.5 text-slate-400">{n.detail}</div>
-                    <div className="mt-1 font-mono text-[10px] text-slate-500">
+                    <div className="mt-0.5 text-[#B6CBE0]">{n.detail}</div>
+                    <div className="mt-1 font-mono text-[10px] text-[#829CBC]">
                       {n.time}
                     </div>
                   </Link>
@@ -260,55 +260,55 @@ export function Topbar({ onOpenMobileSidebar }: TopbarProps) {
               setProfileOpen((prev) => !prev);
             }}
             aria-expanded={profileOpen}
-            className="flex items-center gap-2.5 rounded-full border border-white/[0.08] bg-white/[0.03] p-1 sm:pr-3 hover:border-white/20 transition-colors cursor-pointer"
+            className="flex items-center gap-2.5 rounded-full border border-[#829CBC]/25 bg-[#1F487E]/50 p-1 sm:pr-3 hover:border-[#6290C8]/60 transition-colors cursor-pointer"
           >
-            <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-500 text-xs font-bold text-white">
+            <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#6290C8] to-[#376996] text-xs font-bold text-white">
               DU
             </span>
             <span className="hidden sm:flex flex-col text-left leading-tight">
               <span className="text-xs font-semibold text-slate-100">
                 Demo Commander
               </span>
-              <span className="text-[11px] text-slate-400">VP Operations</span>
+              <span className="text-[11px] text-[#B6CBE0]">VP Operations</span>
             </span>
-            <ChevronDown className="hidden sm:block h-3.5 w-3.5 text-slate-400" />
+            <ChevronDown className="hidden sm:block h-3.5 w-3.5 text-[#B6CBE0]" />
           </button>
 
           {profileOpen ? (
-            <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-56 rounded-xl border border-white/15 bg-[#131A2C] p-1.5 shadow-2xl">
-              <div className="mb-1 border-b border-white/[0.08] px-3 py-2.5">
-                <div className="font-mono text-xs text-slate-300">
+            <div className="view-enter absolute right-0 top-[calc(100%+10px)] z-50 w-56 rounded-xl border border-[#6290C8]/40 bg-[#1F487E] p-1.5 shadow-2xl">
+              <div className="mb-1 border-b border-[#829CBC]/20 px-3 py-2.5">
+                <div className="font-mono text-xs text-slate-100">
                   commander@nexora.ai
                 </div>
-                <div className="mt-0.5 text-[11px] text-slate-400">
+                <div className="mt-0.5 text-[11px] text-[#B6CBE0]">
                   Workspace: {workspace}
                 </div>
               </div>
               <Link
                 href="/settings"
                 onClick={() => setProfileOpen(false)}
-                className="block rounded-lg px-3 py-2 text-xs text-slate-200 hover:bg-white/[0.06]"
+                className="block rounded-lg px-3 py-2 text-xs text-slate-100 hover:bg-[#376996]/60"
               >
                 Workspace Settings
               </Link>
               <Link
                 href="/approvals"
                 onClick={() => setProfileOpen(false)}
-                className="block rounded-lg px-3 py-2 text-xs text-slate-200 hover:bg-white/[0.06]"
+                className="block rounded-lg px-3 py-2 text-xs text-slate-100 hover:bg-[#376996]/60"
               >
                 Pending Approvals
               </Link>
               <Link
                 href="/"
                 onClick={() => setProfileOpen(false)}
-                className="block rounded-lg px-3 py-2 text-xs text-slate-200 hover:bg-white/[0.06]"
+                className="block rounded-lg px-3 py-2 text-xs text-slate-100 hover:bg-[#376996]/60"
               >
                 Public Landing Page
               </Link>
               <Link
                 href="/login"
                 onClick={() => setProfileOpen(false)}
-                className="block rounded-lg px-3 py-2 text-xs text-red-400 hover:bg-red-500/10"
+                className="block rounded-lg px-3 py-2 text-xs text-red-300 hover:bg-red-500/15"
               >
                 Sign Out
               </Link>

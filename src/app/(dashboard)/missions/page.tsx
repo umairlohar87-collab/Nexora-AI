@@ -34,13 +34,13 @@ export default function MissionsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
             Mission Ledger
           </span>
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-50 sm:text-[1.65rem]">
             Active &amp; Recent Missions
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-[#B6CBE0]">
             Track live runs, paused governance gates, and completed mission
             deliverables.
           </p>
@@ -58,10 +58,10 @@ export default function MissionsPage() {
           const progress = computeProgress(m);
           const barClass =
             m.status === "COMPLETED"
-              ? "bg-emerald-500"
+              ? "bg-emerald-400"
               : m.status === "AWAITING_APPROVAL"
-                ? "bg-amber-500"
-                : "bg-gradient-to-r from-indigo-500 to-cyan-400";
+                ? "bg-amber-400"
+                : "bg-gradient-to-r from-[#6290C8] to-[#829CBC]";
 
           return (
             <Card
@@ -70,30 +70,30 @@ export default function MissionsPage() {
             >
               <div className="min-w-[240px] flex-1">
                 <div className="mb-1.5 flex flex-wrap items-center gap-2.5">
-                  <span className="font-mono text-xs text-slate-400">
+                  <span className="font-mono text-xs text-[#B6CBE0]">
                     {m.id}
                   </span>
                   <Badge tone={STATUS_TONE[m.status]}>{m.status}</Badge>
-                  <span className="font-mono text-xs text-slate-500">
+                  <span className="font-mono text-xs text-[#829CBC]">
                     {new Date(m.createdAt).toLocaleDateString()}
                   </span>
                 </div>
-                <h2 className="text-base font-bold text-slate-100 line-clamp-1">
+                <h2 className="text-base font-bold text-slate-50 line-clamp-1">
                   {m.instruction}
                 </h2>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1 text-xs text-[#B6CBE0]">
                   {m.tasks.length} orchestrated DAG tasks
                 </p>
               </div>
 
               <div className="w-full sm:w-44">
-                <div className="mb-1.5 text-xs text-slate-400">
+                <div className="mb-1.5 text-xs text-[#B6CBE0]">
                   Progress:{" "}
-                  <strong className="text-slate-100">{progress}%</strong>
+                  <strong className="text-white">{progress}%</strong>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#15274A]">
                   <div
-                    className={`h-full rounded-full ${barClass}`}
+                    className={`h-full rounded-full transition-all duration-300 ${barClass}`}
                     style={{ width: `${progress}%` }}
                   />
                 </div>

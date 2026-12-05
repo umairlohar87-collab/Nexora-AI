@@ -92,7 +92,9 @@ export default function ApprovalsPage() {
     const parsed = Number(editBudget);
     const updatedGate: ApprovalGate = {
       ...editingGate,
-      proposedBudget: Number.isFinite(parsed) ? parsed : editingGate.proposedBudget,
+      proposedBudget: Number.isFinite(parsed)
+        ? parsed
+        : editingGate.proposedBudget,
       proposedAction: editAction.trim() || editingGate.proposedAction,
     };
     setEditingGate(null);
@@ -105,13 +107,13 @@ export default function ApprovalsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
             Human-in-the-Loop Governance
           </span>
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-50 sm:text-[1.65rem]">
             Approvals Queue
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-[#B6CBE0]">
             High-stakes agent actions pause here for human authorization,
             parameter edits, or rejection.
           </p>
@@ -119,7 +121,7 @@ export default function ApprovalsPage() {
 
         <div
           role="tablist"
-          className="inline-flex gap-1.5 rounded-xl border border-white/[0.08] bg-[#0D121F] p-1"
+          className="inline-flex gap-1.5 rounded-xl border border-[#829CBC]/25 bg-[#1F487E]/65 p-1"
         >
           {(["Pending", "Resolved"] as const).map((name) => {
             const count =
@@ -133,8 +135,8 @@ export default function ApprovalsPage() {
                 onClick={() => setTab(name)}
                 className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-all cursor-pointer ${
                   tab === name
-                    ? "bg-indigo-500/25 text-slate-100"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-[#6290C8]/45 text-white"
+                    : "text-[#B6CBE0] hover:text-white"
                 }`}
               >
                 {name} ({count})
@@ -146,18 +148,18 @@ export default function ApprovalsPage() {
 
       {loading ? (
         <div className="flex min-h-[40vh] items-center justify-center">
-          <Loader2 className="h-7 w-7 animate-spin text-cyan-400" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#6290C8]" />
         </div>
       ) : visibleList.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/15 p-12 text-center text-slate-400">
-          <h2 className="text-base font-semibold text-slate-200">
+        <div className="rounded-2xl border border-dashed border-[#829CBC]/35 p-12 text-center text-[#B6CBE0]">
+          <h2 className="text-base font-semibold text-white">
             No {tab.toLowerCase()} approvals
           </h2>
           <p className="mt-1 text-sm">
             Deploy a mission in{" "}
             <Link
               href="/mission-control"
-              className="text-cyan-400 underline hover:text-cyan-300"
+              className="text-[#829CBC] underline hover:text-white"
             >
               Mission Control
             </Link>{" "}
@@ -173,11 +175,11 @@ export default function ApprovalsPage() {
             return (
               <Card key={gate.id} className="flex flex-col gap-4 p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-slate-400">
+                  <span className="font-mono text-xs text-[#B6CBE0]">
                     {gate.id} • Mission {gate.missionId}
                   </span>
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full border border-red-500/35 bg-red-500/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-red-300">
+                    <span className="rounded-full border border-red-400/40 bg-red-500/18 px-2.5 py-0.5 font-mono text-[11px] font-bold text-red-200">
                       High Risk
                     </span>
                     <Badge
@@ -195,30 +197,30 @@ export default function ApprovalsPage() {
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-bold text-slate-100">
+                  <h2 className="text-lg font-bold text-slate-50">
                     Approve ${gate.proposedBudget.toLocaleString()} Allocation
                   </h2>
-                  <p className="mt-1 text-sm text-slate-300">
+                  <p className="mt-1 text-sm text-[#DCE9F7]">
                     {gate.proposedAction}
                   </p>
                 </div>
 
-                <div className="space-y-1.5 rounded-xl border border-white/[0.08] bg-[#06080F]/85 p-3.5 font-mono text-xs">
+                <div className="space-y-1.5 rounded-xl border border-[#829CBC]/22 bg-[#15274A]/85 p-3.5 font-mono text-xs">
                   <div className="flex justify-between gap-3">
-                    <span className="text-slate-500">Proposed Allocation</span>
-                    <span className="text-slate-200">
+                    <span className="text-[#829CBC]">Proposed Allocation</span>
+                    <span className="text-slate-100">
                       ${gate.proposedBudget.toLocaleString()} USD
                     </span>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <span className="text-slate-500">Target Task</span>
-                    <span className="text-slate-200">{gate.taskId}</span>
+                    <span className="text-[#829CBC]">Target Task</span>
+                    <span className="text-slate-100">{gate.taskId}</span>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <span className="text-slate-500">Mission Link</span>
+                    <span className="text-[#829CBC]">Mission Link</span>
                     <Link
                       href={`/mission-control?missionId=${encodeURIComponent(gate.missionId)}`}
-                      className="inline-flex items-center gap-1 text-cyan-400 hover:underline"
+                      className="inline-flex items-center gap-1 text-[#6290C8] hover:underline"
                     >
                       Inspect DAG
                       <ExternalLink className="h-3 w-3" />
@@ -264,7 +266,7 @@ export default function ApprovalsPage() {
                     </Button>
                   </div>
                 ) : (
-                  <div className="mt-auto font-mono text-xs text-slate-400">
+                  <div className="mt-auto font-mono text-xs text-[#B6CBE0]">
                     Decision recorded • {gate.status}
                   </div>
                 )}
@@ -279,18 +281,18 @@ export default function ApprovalsPage() {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#122243]/75 p-4 backdrop-blur-sm"
           onClick={(e) => {
             if (e.target === e.currentTarget) setEditingGate(null);
           }}
         >
-          <div className="w-full max-w-[540px] overflow-hidden rounded-2xl border border-white/15 bg-[#0D121F] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/[0.08] px-6 py-5">
+          <div className="modal-enter w-full max-w-[540px] overflow-hidden rounded-2xl border border-[#6290C8]/45 bg-[#1D3461] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#829CBC]/20 px-6 py-5">
               <div>
-                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
                   Human-in-the-Loop Override
                 </span>
-                <h2 className="text-lg font-bold text-slate-100">
+                <h2 className="text-lg font-bold text-slate-50">
                   Edit Action Parameters
                 </h2>
               </div>
@@ -298,7 +300,7 @@ export default function ApprovalsPage() {
                 type="button"
                 onClick={() => setEditingGate(null)}
                 aria-label="Close modal"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white cursor-pointer"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#829CBC]/25 bg-[#1F487E]/60 text-[#B6CBE0] hover:text-white cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -308,7 +310,7 @@ export default function ApprovalsPage() {
               <div>
                 <label
                   htmlFor="edit-budget"
-                  className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  className="mb-1.5 block text-xs font-semibold text-slate-100"
                 >
                   Allocated Budget Parameter (USD)
                 </label>
@@ -320,14 +322,14 @@ export default function ApprovalsPage() {
                   value={editBudget}
                   onChange={(e) => setEditBudget(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#06080F]/80 px-3.5 py-2.5 font-mono text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#829CBC]/25 bg-[#15274A] px-3.5 py-2.5 font-mono text-sm text-slate-100 focus:border-[#6290C8] focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="edit-action"
-                  className="mb-1.5 block text-xs font-semibold text-slate-200"
+                  className="mb-1.5 block text-xs font-semibold text-slate-100"
                 >
                   Execution Scope &amp; Constraints
                 </label>
@@ -337,11 +339,11 @@ export default function ApprovalsPage() {
                   value={editAction}
                   onChange={(e) => setEditAction(e.target.value)}
                   required
-                  className="w-full rounded-lg border border-white/[0.08] bg-[#06080F]/80 px-3.5 py-2.5 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-[#829CBC]/25 bg-[#15274A] px-3.5 py-2.5 text-sm text-slate-100 focus:border-[#6290C8] focus:outline-none"
                 />
               </div>
 
-              <div className="flex justify-end gap-2.5 border-t border-white/[0.08] pt-4">
+              <div className="flex justify-end gap-2.5 border-t border-[#829CBC]/20 pt-4">
                 <Button variant="ghost" onClick={() => setEditingGate(null)}>
                   Cancel
                 </Button>

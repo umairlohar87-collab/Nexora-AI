@@ -14,7 +14,7 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
             height="28"
             rx="8"
             fill="url(#nexoraLogoGrad)"
-            fillOpacity="0.18"
+            fillOpacity="0.22"
             stroke="url(#nexoraLogoGrad)"
             strokeWidth="1.5"
           />
@@ -25,7 +25,7 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="16" cy="9" r="2" fill="#06B6D4" />
+          <circle cx="16" cy="9" r="2" fill="#829CBC" />
           <defs>
             <linearGradient
               id="nexoraLogoGrad"
@@ -35,8 +35,8 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
               y2="30"
               gradientUnits="userSpaceOnUse"
             >
-              <stop stopColor="#6366F1" />
-              <stop offset="1" stopColor="#06B6D4" />
+              <stop stopColor="#376996" />
+              <stop offset="1" stopColor="#6290C8" />
             </linearGradient>
           </defs>
         </svg>
@@ -44,7 +44,7 @@ export function BrandLogo({ compact = false }: BrandLogoProps) {
       {!compact ? (
         <span className="text-[1.06rem] leading-none">
           NEXORA{" "}
-          <span className="ml-0.5 rounded-md border border-indigo-400/40 bg-gradient-to-br from-indigo-500/30 to-cyan-500/25 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-200 align-middle">
+          <span className="ml-0.5 rounded-md border border-[#6290C8]/45 bg-gradient-to-br from-[#376996]/50 to-[#6290C8]/35 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#E2EDF8] align-middle">
             AI
           </span>
         </span>

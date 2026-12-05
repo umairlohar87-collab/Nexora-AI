@@ -24,13 +24,13 @@ export default function SettingsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
           Workspace Configuration
         </span>
         <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-50 sm:text-[1.65rem]">
           System &amp; Governance Settings
         </h1>
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-[#B6CBE0]">
           Manage autonomy thresholds, terminal telemetry preferences, and
           workspace state.
         </p>
@@ -39,14 +39,14 @@ export default function SettingsPage() {
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <Card className="p-6">
           <form onSubmit={handleSave} className="space-y-4">
-            <h2 className="text-lg font-bold text-slate-100">
+            <h2 className="text-lg font-bold text-slate-50">
               Governance &amp; Telemetry
             </h2>
 
             <div>
               <label
                 htmlFor="setting-threshold"
-                className="mb-1.5 block text-xs font-semibold text-slate-200"
+                className="mb-1.5 block text-xs font-semibold text-slate-100"
               >
                 Auto-Pause Financial Threshold
               </label>
@@ -54,7 +54,7 @@ export default function SettingsPage() {
                 id="setting-threshold"
                 value={threshold}
                 onChange={(e) => setThreshold(e.target.value)}
-                className="w-full rounded-lg border border-white/[0.08] bg-[#06080F]/80 px-3.5 py-2.5 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#829CBC]/25 bg-[#15274A] px-3.5 py-2.5 text-sm text-slate-100 focus:border-[#6290C8] focus:outline-none"
               >
                 <option value="$1,000">$1,000 USD (Strict)</option>
                 <option value="$5,000">$5,000 USD (Recommended)</option>
@@ -65,7 +65,7 @@ export default function SettingsPage() {
             <div>
               <label
                 htmlFor="setting-verbosity"
-                className="mb-1.5 block text-xs font-semibold text-slate-200"
+                className="mb-1.5 block text-xs font-semibold text-slate-100"
               >
                 Terminal Logging Verbosity
               </label>
@@ -73,7 +73,7 @@ export default function SettingsPage() {
                 id="setting-verbosity"
                 value={verbosity}
                 onChange={(e) => setVerbosity(e.target.value)}
-                className="w-full rounded-lg border border-white/[0.08] bg-[#06080F]/80 px-3.5 py-2.5 text-sm text-slate-100 focus:border-indigo-500 focus:outline-none"
+                className="w-full rounded-lg border border-[#829CBC]/25 bg-[#15274A] px-3.5 py-2.5 text-sm text-slate-100 focus:border-[#6290C8] focus:outline-none"
               >
                 <option value="Verbose (Inter-Agent)">
                   Verbose (Inter-Agent Messages)
@@ -84,12 +84,12 @@ export default function SettingsPage() {
               </select>
             </div>
 
-            <label className="flex items-center gap-2.5 text-sm text-slate-300 cursor-pointer">
+            <label className="flex items-center gap-2.5 text-sm text-[#DCE9F7] cursor-pointer">
               <input
                 type="checkbox"
                 checked={autoScroll}
                 onChange={(e) => setAutoScroll(e.target.checked)}
-                className="h-4 w-4 accent-indigo-500"
+                className="h-4 w-4 accent-[#6290C8]"
               />
               <span>Auto-scroll Activity Terminal</span>
             </label>
@@ -102,14 +102,14 @@ export default function SettingsPage() {
 
         <Card className="p-6 flex flex-col justify-between gap-5">
           <div>
-            <h2 className="text-lg font-bold text-slate-100">
+            <h2 className="text-lg font-bold text-slate-50">
               Runtime &amp; Session
             </h2>
-            <p className="mt-2 text-sm text-slate-400">
+            <p className="mt-2 text-sm text-[#B6CBE0]">
               Frontend communicates via{" "}
-              <code className="font-mono text-cyan-300">/api/*</code> contracts
+              <code className="font-mono text-[#DCE9F7]">/api/*</code> contracts
               and switches seamlessly between live SSE orchestration and{" "}
-              <code className="font-mono text-cyan-300">
+              <code className="font-mono text-[#DCE9F7]">
                 NEXT_PUBLIC_USE_MOCKS=true
               </code>{" "}
               demo mode.

@@ -30,7 +30,6 @@ function MissionControlContent() {
   const queryMissionId = searchParams.get("missionId");
   const presetInstruction = searchParams.get("preset") ?? "";
 
-  // When in mock mode and no missionId is specified, load the live demo mission msn-gtm-001 so the full Command Center + DAG + Terminal matches the prototype immediately!
   const effectiveMissionId =
     queryMissionId ?? (isMocksEnabled() ? "msn-gtm-001" : null);
 
@@ -98,13 +97,13 @@ function MissionControlContent() {
       {/* Page Header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
             Mission Control
           </span>
           <h1 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-50 sm:text-[1.65rem]">
             Autonomous Workforce Command
           </h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-[#B6CBE0]">
             Issue a single instruction and monitor live multi-agent
             orchestration.
           </p>
@@ -129,52 +128,52 @@ function MissionControlContent() {
         </div>
       </div>
 
-      {/* 4 KPI Summary Cards (Matching Prototype) */}
+      {/* 4 KPI Summary Cards */}
       <section
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4"
         aria-label="Key Performance Indicators"
       >
-        <Card className="p-5 flex flex-col gap-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
+        <Card className="p-5 flex flex-col gap-2 hover:-translate-y-0.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#B6CBE0]">
             <span>Active Missions</span>
-            <span className="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#06b6d4] animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-[#6290C8] shadow-[0_0_10px_#6290C8] animate-pulse" />
           </div>
           <div className="text-3xl font-extrabold tracking-tight text-slate-50">
             {activeMissionsKpi}
           </div>
-          <div className="font-mono text-xs text-emerald-400">
+          <div className="font-mono text-xs text-emerald-300">
             Live state machine synced
           </div>
         </Card>
 
-        <Card className="p-5 flex flex-col gap-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
+        <Card className="p-5 flex flex-col gap-2 hover:-translate-y-0.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#B6CBE0]">
             <span>Autonomous Tasks Completed</span>
-            <span className="h-2 w-2 rounded-full bg-indigo-400 shadow-[0_0_10px_#6366f1] animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-[#829CBC] shadow-[0_0_10px_#829CBC] animate-pulse" />
           </div>
           <div className="text-3xl font-extrabold tracking-tight text-slate-50">
             {tasksCompletedKpi}
           </div>
-          <div className="font-mono text-xs text-emerald-400">
+          <div className="font-mono text-xs text-emerald-300">
             +14% vs last 7 days
           </div>
         </Card>
 
-        <Card className="p-5 flex flex-col gap-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
+        <Card className="p-5 flex flex-col gap-2 hover:-translate-y-0.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#B6CBE0]">
             <span>Hours Saved</span>
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981] animate-pulse" />
           </div>
           <div className="text-3xl font-extrabold tracking-tight text-slate-50">
             318.5h
           </div>
-          <div className="font-mono text-xs text-emerald-400">
+          <div className="font-mono text-xs text-emerald-300">
             Est. $47,775 labor value
           </div>
         </Card>
 
-        <Card className="p-5 flex flex-col gap-2">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
+        <Card className="p-5 flex flex-col gap-2 hover:-translate-y-0.5">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#B6CBE0]">
             <span>Pending Human Approvals</span>
             <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b] animate-pulse" />
           </div>
@@ -183,7 +182,7 @@ function MissionControlContent() {
           </div>
           <div
             className={`font-mono text-xs ${
-              pendingCount > 0 ? "text-amber-400" : "text-emerald-400"
+              pendingCount > 0 ? "text-amber-300" : "text-emerald-300"
             }`}
           >
             {pendingCount > 0 ? "Requires operator review" : "All gates cleared"}
@@ -213,9 +212,9 @@ function MissionControlContent() {
 
       {/* Completed Banner */}
       {mission?.status === "COMPLETED" ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3">
+        <div className="view-enter flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-400/45 bg-emerald-500/12 px-4 py-3">
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+            <CheckCircle2 className="h-5 w-5 text-emerald-300" />
             <p className="text-sm font-medium text-emerald-200">
               Mission {mission.id} completed — executive deliverable compiled
               and ready for PDF export.
@@ -234,18 +233,18 @@ function MissionControlContent() {
       {effectiveMissionId ? (
         loading && !mission ? (
           <Card className="flex min-h-[360px] flex-col items-center justify-center gap-3 p-8">
-            <Loader2 className="h-8 w-8 animate-spin text-cyan-400" />
-            <p className="font-mono text-xs text-slate-400">
+            <Loader2 className="h-8 w-8 animate-spin text-[#6290C8]" />
+            <p className="font-mono text-xs text-[#B6CBE0]">
               Syncing live DAG telemetry for {effectiveMissionId}...
             </p>
           </Card>
         ) : error || !mission ? (
-          <Card className="border-red-500/40 p-6 text-center">
-            <AlertTriangle className="mx-auto h-8 w-8 text-red-400" />
+          <Card className="border-red-400/45 p-6 text-center">
+            <AlertTriangle className="mx-auto h-8 w-8 text-red-300" />
             <h2 className="mt-3 text-base font-semibold text-slate-100">
               Unable to Load Mission {effectiveMissionId}
             </h2>
-            <p className="mt-1 text-sm text-slate-400">
+            <p className="mt-1 text-sm text-[#B6CBE0]">
               {error ?? "Mission record was not found."}
             </p>
           </Card>
@@ -255,14 +254,14 @@ function MissionControlContent() {
             <Card className="flex flex-col p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-cyan-400">
+                  <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-[#829CBC]">
                     Live Multi-Agent Orchestration Canvas
                   </span>
-                  <h2 className="text-base font-bold text-slate-100">
+                  <h2 className="text-base font-bold text-slate-50">
                     Execution Graph &amp; Delegation Paths ({mission.id})
                   </h2>
                 </div>
-                <span className="font-mono text-xs text-slate-400">
+                <span className="font-mono text-xs text-[#B6CBE0]">
                   Click any node to inspect
                 </span>
               </div>
@@ -280,10 +279,10 @@ function MissionControlContent() {
         )
       ) : (
         <Card className="p-8 text-center">
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-[#B6CBE0]">
             Enter an instruction above and click{" "}
-            <strong className="text-slate-100">Deploy Workforce</strong> to
-            launch a live agent DAG and SSE telemetry stream.
+            <strong className="text-white">Deploy Workforce</strong> to launch a
+            live agent DAG and SSE telemetry stream.
           </p>
         </Card>
       )}
@@ -302,7 +301,7 @@ export default function MissionControlPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[60vh] items-center justify-center">
-          <Loader2 className="h-7 w-7 animate-spin text-cyan-400" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#6290C8]" />
         </div>
       }
     >

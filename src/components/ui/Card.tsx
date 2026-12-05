@@ -15,7 +15,7 @@ export function Card({
   return (
     <div
       className={`${glass ? "glass-panel rounded-[18px]" : "surface-card"} ${
-        elevated ? "hover:-translate-y-0.5 hover:border-cyan-400/40" : ""
+        elevated ? "hover:-translate-y-1 hover:border-[#6290C8]/65" : ""
       } ${className}`}
       {...props}
     >
